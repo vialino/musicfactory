@@ -2,6 +2,7 @@
 setlocal EnableExtensions DisableDelayedExpansion
 cd /d "%SystemRoot%\System32" || exit /b 1
 set "MF_ROOT=%LOCALAPPDATA%\MusicFactory\1.1.0"
+set "PYTHONUTF8=1"
 set "MF_TEST="
 if /i "%~1"=="--test" (
   set "MF_TEST=1"
@@ -59,7 +60,7 @@ winget install --id Python.Python.3.12 --exact --scope user --source winget
 if errorlevel 1 goto failed
 set "MF_PY=%LOCALAPPDATA%\Programs\Python\Python312\python.exe"
 :setup
-"%MF_PY%" -I "%MF_ROOT%\launch.py" --setup
+"%MF_PY%" -X utf8 -I "%MF_ROOT%\launch.py" --setup
 :checked
 if errorlevel 3 goto failed
 if errorlevel 2 goto basic
@@ -67,7 +68,7 @@ if errorlevel 1 goto failed
 goto ready
 :basic
 if /i "%MF_LANG%"=="es" (echo No se pudieron instalar los sonidos opcionales. Comprobando el modo básico con la guitarra incluida.) else (echo Optional sounds failed. Checking basic mode with the bundled guitar.)
-"%MF_ROOT%\.venv\Scripts\python.exe" -I "%MF_ROOT%\launch.py" --setup --basic
+"%MF_ROOT%\.venv\Scripts\python.exe" -X utf8 -I "%MF_ROOT%\launch.py" --setup --basic
 if errorlevel 1 goto failed
 goto launch
 :ready
