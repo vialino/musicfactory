@@ -2,9 +2,17 @@
 
 Make a track in a local browser studio. Edit MIDI on a grid, vary a performance, record vocals, mix five tracks and export stems or a stereo WAV. The studio opens empty on first use. No account, AI subscription, API key or separate audio service is required.
 
+## Windows quick install
+
+[Download Install-Music-Factory.cmd](https://github.com/vialino/musicfactory/releases/download/v1.0.0/Install-Music-Factory.cmd) and double-click it. Review any prompts from Windows. This is an unsigned Windows script. [Inspect the source](Install-Music-Factory.cmd) before running it.
+
+The installer verifies the versioned app ZIP, installs in `%LOCALAPPDATA%\MusicFactory\1.0.0`, sets up a private Python environment, downloads the instrument libraries, and runs tests. It can install Python 3.12 for the current user via WinGet if needed. Internet access is required for setup. No Git or MCP configuration is required.
+
+The studio opens in your browser. Keep its terminal open while working. If the Codex command is available, setup also requests that Codex open the installed folder. Otherwise open that folder manually in Codex to use the skill. Sign-in and workspace trust prompts may appear. Later, use **Music Factory 1.0.0** in the Start menu.
+
 ## Use the Music Factory skill in Codex
 
-[Download the ZIP](https://github.com/vialino/musicfactory/archive/refs/heads/main.zip), extract it, and open the extracted folder containing Start.cmd in Codex. Paste this request.
+If you already installed the app, use its folder. Otherwise [download the ZIP](https://github.com/vialino/musicfactory/archive/refs/heads/main.zip), extract it, and open the extracted folder containing Start.cmd in Codex. Paste this request.
 
 > Use $music-factory to install missing dependencies, check the available instruments, then create an eight-bar guitar groove at 110 BPM. Give me the editable project and a WAV preview.
 
@@ -15,7 +23,7 @@ For setup and tests without opening a browser, run `.\Start.cmd --setup` on Wind
 ## Manual start
 
 1. Install 64-bit [Python 3.11 or 3.12](https://www.python.org/downloads/) with pip and venv. On Windows include the Python launcher. For Python 3.12 substitute 3.12 in the commands below.
-2. [Download the ZIP](https://github.com/vialino/musicfactory/archive/refs/heads/main.zip) and extract it to a private, writable folder. Alternatively clone this repository.
+2. If you already installed the app, use its folder. Otherwise [download the ZIP](https://github.com/vialino/musicfactory/archive/refs/heads/main.zip) and extract it to a private, writable folder. Alternatively clone this repository.
 3. On Windows double-click **Start.cmd**. On macOS or Linux run `python3.11 launch.py` from the extracted directory. Keep the terminal open. First launch downloads pinned Python wheels and public sound libraries. Use `python3.11 launch.py --basic` (Windows `py -3.11 launch.py --basic`) to skip sample downloads.
 4. Open [the studio](http://127.0.0.1:18764/) in Chrome or Edge if it doesn't open automatically. Click a track and choose **Edit notes** or **Import**. Press Space to play. Use headphones for recording. Stop the server with Ctrl+C.
 
