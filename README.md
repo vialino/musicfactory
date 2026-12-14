@@ -2,9 +2,19 @@
 
 Make a track in a local browser studio. Edit MIDI on a grid, vary a performance, record vocals, mix five tracks and export stems or a stereo WAV. The studio opens empty on first use. No account, AI subscription, API key or separate audio service is required.
 
-## Start
+## Install with Codex
 
-1. Install 64-bit [Python 3.11](https://www.python.org/downloads/) with pip and venv. On Windows include the Python launcher.
+[Download the ZIP](https://github.com/vialino/musicfactory/archive/refs/heads/main.zip), extract it, and open the extracted folder containing Start.cmd in Codex. Paste this request.
+
+> Set up Music Factory on this computer using AGENTS.md. Install missing dependencies and sound libraries, run the tests, and connect the local Music Factory MCP to Codex. Tell me how to start the studio and flag anything that still needs a manual download.
+
+Review any installation or network prompts. Setup uses a private Python environment. Windows can use a compatible Python bundled with Codex when available. Standard Guitar is optional and requires a separate download.
+
+For setup and tests without opening a browser, run `.\Start.cmd --setup` on Windows or `python3.12 -I launch.py --setup` on macOS or Linux. Add `--basic` to skip optional sample downloads.
+
+## Manual start
+
+1. Install 64-bit [Python 3.11 or 3.12](https://www.python.org/downloads/) with pip and venv. On Windows include the Python launcher. For Python 3.12 substitute 3.12 in the commands below.
 2. [Download the ZIP](https://github.com/vialino/musicfactory/archive/refs/heads/main.zip) and extract it to a private, writable folder. Alternatively clone this repository.
 3. On Windows double-click **Start.cmd**. On macOS or Linux run `python3.11 launch.py` from the extracted directory. Keep the terminal open. First launch downloads pinned Python wheels and public sound libraries. Use `python3.11 launch.py --basic` (Windows `py -3.11 launch.py --basic`) to skip sample downloads.
 4. Open [the studio](http://127.0.0.1:18764/) in Chrome or Edge if it doesn't open automatically. Click a track and choose **Edit notes** or **Import**. Press Space to play. Use headphones for recording. Stop the server with Ctrl+C.
