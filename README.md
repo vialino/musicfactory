@@ -2,13 +2,13 @@
 
 Make a track in a local browser studio. Edit MIDI on a grid, vary a performance, record vocals, mix five tracks and export stems or a stereo WAV. The studio opens empty on first use. No account, AI subscription, API key or separate audio service is required.
 
-## Install with Codex
+## Use the Music Factory skill in Codex
 
 [Download the ZIP](https://github.com/vialino/musicfactory/archive/refs/heads/main.zip), extract it, and open the extracted folder containing Start.cmd in Codex. Paste this request.
 
-> Set up Music Factory on this computer using AGENTS.md. Install missing dependencies and sound libraries, run the tests, and connect the local Music Factory MCP to Codex. Tell me how to start the studio and flag anything that still needs a manual download.
+> Use $music-factory to install missing dependencies, check the available instruments, then create an eight-bar guitar groove at 110 BPM. Give me the editable project and a WAV preview.
 
-Review any installation or network prompts. Setup uses a private Python environment. Windows can use a compatible Python bundled with Codex when available. Standard Guitar is optional and requires a separate download.
+The repository includes a Codex skill in .agents/skills/music-factory. No MCP registration is needed. If the skill is missing from the picker, reopen the folder or ask Codex to read .agents/skills/music-factory/SKILL.md directly. Review any installation or network prompts. Setup uses a private Python environment. Windows can use a compatible Python bundled with Codex when available. Standard Guitar is optional and requires a separate download.
 
 For setup and tests without opening a browser, run `.\Start.cmd --setup` on Windows or `python3.12 -I launch.py --setup` on macOS or Linux. Add `--basic` to skip optional sample downloads.
 
@@ -27,7 +27,9 @@ After installation, playback and rendering work offline. To retry a failed sampl
 
 The installer verifies SHA-256 hashes for Big Rusty Drums, Black and Blue Basses, jRhodes3d and three cabinet responses. See [credits and sources](CREDITS.md). The studio uses a simple synthesizer for missing libraries.
 
-For the full guitar presets, download [Standard Guitar](https://unreal-instruments.wixsite.com/unreal-instruments/standard-guitar) directly under its terms. The supported 2019 archive has SHA-256 `0777b8cbbfe2fe79e843fa6c2c24ab300c2d5a538d46f4d970f057979f87fee0`. Verify with Get-FileHash or sha256sum. Extract the original folder into .cache so that .cache/UI_Standard_Guitar/Samples/Sus_Down exists. Restart the studio. Keep samples private.
+The included FreePats FSBS electric guitar plays immediately, even in basic mode. Its five presets use 122 bridge-pickup recordings across 19 sampled pitches, with alternating takes and softer attacks where available. The included amp uses filter-based cabinet processing when the optional impulse responses are absent.
+
+To switch to an alternative guitar bank, download [Standard Guitar](https://unreal-instruments.wixsite.com/unreal-instruments/standard-guitar) directly under its terms. The supported 2019 archive has SHA-256 `0777b8cbbfe2fe79e843fa6c2c24ab300c2d5a538d46f4d970f057979f87fee0`. Verify with Get-FileHash or sha256sum. Extract the original folder into .cache so that .cache/UI_Standard_Guitar/Samples/Sus_Down exists. Restart the studio. Keep samples private.
 
 ## Optional local MCP
 

@@ -1,0 +1,490 @@
+{
+  "82-pick-01.flac": [
+    "A#5_s6_01.wav",
+    "4c48ca778d8c8250ade90056fc1fdb1033de27d917242885490992d38bcdc0c8"
+  ],
+  "82-pick-02.flac": [
+    "A#5_s6_02.wav",
+    "f4879679dd66162c5ed501d99440b6899fe99242177c6f2634a30986b33499fd"
+  ],
+  "82-pick-03.flac": [
+    "A#5_s6_03.wav",
+    "868f65992690624a8d8cc7d644dbbfa7b13537990c7a5822903df7d242086e57"
+  ],
+  "82-pick-04.flac": [
+    "A#5_s6_04.wav",
+    "cdafb8d677284ff1cb24634d65aab17d4417327b11b5b8f853c227581b7c6218"
+  ],
+  "45-pick-01.flac": [
+    "A2_s2_01.wav",
+    "ae1114a11b3c00e22799756d2b926c53762c95b24f781c41206ac268a1208850"
+  ],
+  "45-pick-02.flac": [
+    "A2_s2_02.wav",
+    "21112b728b5e7ac787de8fa9dea2d19d34db733e83267af74f9e27cfe300d21e"
+  ],
+  "45-pick-03.flac": [
+    "A2_s2_03.wav",
+    "d198a86b5ab899e87dcb1a9867026c3a3993f39b9415b135bb435e9f4b48f671"
+  ],
+  "45-pick-04.flac": [
+    "A2_s2_04.wav",
+    "3a77bfd0bbaaebc8cc01532f2ac6baf1be893798bf7d41770eb0a727701d638d"
+  ],
+  "45-soft-01.flac": [
+    "A2_s2_soft_01.wav",
+    "43bbba3b8a811af8265d5517054ec1af8ee950000719654160d003b72493f589"
+  ],
+  "45-soft-02.flac": [
+    "A2_s2_soft_02.wav",
+    "8b352a429236de2cbc979bb6374ab78bd94a82ad3b14467bf720c524c64025a4"
+  ],
+  "45-soft-03.flac": [
+    "A2_s2_soft_03.wav",
+    "2c7a2f6dbac8e224c4b9a1960e23b802abcd56f50f33b09cca1ed93f2e5a13e7"
+  ],
+  "45-soft-04.flac": [
+    "A2_s2_soft_04.wav",
+    "907c67183e600066c33c6c268bdd6f67d772001f8bc155a3e6b0912e9fa93f4e"
+  ],
+  "59-pick-01.flac": [
+    "B3_s5_01.wav",
+    "1af9b9babea715864ae592d39d98f705b6f684097909a70ca48b0b3795c46b24"
+  ],
+  "59-pick-02.flac": [
+    "B3_s5_02.wav",
+    "e6a13349ede6bea69d1907a99c9c29e72897ab55c99810e98cb0fef9d32846e9"
+  ],
+  "59-pick-03.flac": [
+    "B3_s5_03.wav",
+    "e1560283dcc12f89f6750271d067bc253dc03713441d52bea13506abb69e8412"
+  ],
+  "59-pick-04.flac": [
+    "B3_s5_04.wav",
+    "1d73c915b046dfd20d3cc2299a58325176595695b0328064f275e43fcd9b1e1b"
+  ],
+  "59-soft-01.flac": [
+    "B3_s5_soft_01.wav",
+    "2f35371d1c4dfbcbc18d3df06492917442b265257ab3b3a0250a0ddbc3edbb40"
+  ],
+  "59-soft-02.flac": [
+    "B3_s5_soft_02.wav",
+    "b7abe45744f0f556118b097a77893b1a001ea521d7fa2c8fcdd24c37207a7a9d"
+  ],
+  "59-soft-03.flac": [
+    "B3_s5_soft_03.wav",
+    "460e541a095a3dcf36ca5321f69ccfc7733b10fcc018bbccc942c865f925a078"
+  ],
+  "59-soft-04.flac": [
+    "B3_s5_soft_04.wav",
+    "6fd92edece1231632beefc6eaafd06c4dd0af4f8ca1c433efeee668dc03505d5"
+  ],
+  "71-pick-01.flac": [
+    "B4_s6_01.wav",
+    "eb18a92038e7f6a5b4a1daf970ec1e3344c1cd2b7ef6df3dd994c9664d30d3ea"
+  ],
+  "71-pick-02.flac": [
+    "B4_s6_02.wav",
+    "840f1488f08651dbf12de1d190b97337119016b0efb822bcf8cbe56549529476"
+  ],
+  "71-pick-03.flac": [
+    "B4_s6_03.wav",
+    "f80aec96ad326e45c0b5549de40f40b3f1850585301e11bdefe51e457f15dc4d"
+  ],
+  "71-pick-04.flac": [
+    "B4_s6_04.wav",
+    "f488336e2e8aeecc45f9a19c3ca307b6e74cae45c58f3aa762ce784c9205900c"
+  ],
+  "61-pick-01.flac": [
+    "C#4_s5_01.wav",
+    "fcbcedbf84bd5eac98648a574ff7cbfe7baf22b196168356af42b3844276a968"
+  ],
+  "61-pick-02.flac": [
+    "C#4_s5_02.wav",
+    "746880fa15da10757dcc3b2b756a1a8103ccd5f9abe3d9ebd9e0fdc68dfa38e7"
+  ],
+  "61-pick-03.flac": [
+    "C#4_s5_03.wav",
+    "156f052dafd86b169d3ccd7b1361febe1cdfdf419b7a22d8db4cbdada8dda2fa"
+  ],
+  "61-pick-04.flac": [
+    "C#4_s5_04.wav",
+    "e66d0a71c3c7d4ab79d9e17d728b438b6a6e1ca4ebe1a1a9c7e03b1825f219f3"
+  ],
+  "61-soft-01.flac": [
+    "C#4_s5_soft_01.wav",
+    "68b2ce61ca4c3a711063b6a1f79189d38e42f482895a62ee212af6359babe0ca"
+  ],
+  "61-soft-02.flac": [
+    "C#4_s5_soft_02.wav",
+    "b6d5c2fae9ac9dcb221aa54dd19cde76210ec273541d064a1a4a7df1fda7e4e6"
+  ],
+  "61-soft-03.flac": [
+    "C#4_s5_soft_03.wav",
+    "45b5f6b8b5245a612187ddfa2e9b930d137985b496868f4598efc2e71e0dcd0c"
+  ],
+  "61-soft-04.flac": [
+    "C#4_s5_soft_04.wav",
+    "4d9da32e7931d6d1ed14df950e0c9cf316d83d4747a31288547d8625c0a896d3"
+  ],
+  "85-pick-01.flac": [
+    "C#6_s6_01.wav",
+    "5583dc83c36206a496acb6539ee1857fe735e05da305f87a9099b465509d8b00"
+  ],
+  "85-pick-02.flac": [
+    "C#6_s6_02.wav",
+    "0931f55736983962b04d9996dfa870427e5a40391fcb500ac99dd1bf7a5310d9"
+  ],
+  "85-pick-03.flac": [
+    "C#6_s6_03.wav",
+    "5693c9f6ad3529eb3706b3b1b1cd8c0ea985805f2801d91b6024350489c671bc"
+  ],
+  "85-pick-04.flac": [
+    "C#6_s6_04.wav",
+    "b626d0cd54543a317de20e9d21249574077758902367315dee5ab8fe72a8e7a9"
+  ],
+  "36-pick-01.flac": [
+    "C2_s1_01.wav",
+    "55de9525239dc0adb1483eceb4ecace4fadd27652006df2ede8004cadbbd0cc2"
+  ],
+  "36-pick-02.flac": [
+    "C2_s1_02.wav",
+    "31485286d48042adce195cd91aee1d222dc291207987cb649c6bfaa70f9edaa5"
+  ],
+  "36-pick-03.flac": [
+    "C2_s1_03.wav",
+    "98741833713f4a7e841ab3f926dde332399a35b7e8e95cba724099f3d5ff8a22"
+  ],
+  "36-pick-04.flac": [
+    "C2_s1_04.wav",
+    "b0502ea4814f3f1bbf1b701c3fbf81eee73e925668ea06b33daed3b009df65cc"
+  ],
+  "36-soft-01.flac": [
+    "C2_s1_soft_01.wav",
+    "2d3abeccda72aca5c7bf8ee9da82c4032cb5347e385ed77995965c7c9d06fe74"
+  ],
+  "36-soft-02.flac": [
+    "C2_s1_soft_02.wav",
+    "b859492448064a0896d80093979fb037d20d8a7af20e5fe17b7449dfdb5d34da"
+  ],
+  "36-soft-03.flac": [
+    "C2_s1_soft_03.wav",
+    "8c4a54a81738fd337e11470717d13bad445c48e58aa3dcef61ada5684594f326"
+  ],
+  "36-soft-04.flac": [
+    "C2_s1_soft_04.wav",
+    "21847ce5bfbb44d2e78189deb9278c162ddf05a7b380bdc54742c74939e79bfc"
+  ],
+  "48-pick-01.flac": [
+    "C3_s2_01.wav",
+    "64881070ad3632c8965b06496f2d5c683026848b4f92dea1616d5ac47bffd5dc"
+  ],
+  "48-pick-02.flac": [
+    "C3_s2_02.wav",
+    "c0c70e96df11e16918aa7fceefa0c3d24ecd992c60686af87162af59da0216b5"
+  ],
+  "48-pick-03.flac": [
+    "C3_s2_03.wav",
+    "9431b9f1d3ff42d57727d4c90425a9725a654734085a6af6da7c91e0b0936145"
+  ],
+  "48-pick-04.flac": [
+    "C3_s2_04.wav",
+    "c9baf12e64a8b1ed90c850a8609a23c9df0d126add6607086a5697d54294372c"
+  ],
+  "48-soft-01.flac": [
+    "C3_s2_soft_01.wav",
+    "ba4b7017d9817e85640eeffd04b3dbc6230f611518325ff1cca57ef75d7fd156"
+  ],
+  "48-soft-02.flac": [
+    "C3_s2_soft_02.wav",
+    "6571052373367ba6c84d7800ef97f91b49d942d4ced4d6f332ff68f66e48fbff"
+  ],
+  "48-soft-03.flac": [
+    "C3_s2_soft_03.wav",
+    "24eafaf2242eea3f7d0821c67a623b140d52dd5851d87da0973ff71d6df6e022"
+  ],
+  "48-soft-04.flac": [
+    "C3_s2_soft_04.wav",
+    "8184ffeb8f850db8b95bdc738bf1ce7dde7252e045fd0c37bc2258db72207716"
+  ],
+  "72-pick-01.flac": [
+    "C5_s6_01.wav",
+    "9d5a6396d715b1bb13bb6eec6f8cc2fe1cfd7e8250cfa520dd65a23d1513edb8"
+  ],
+  "72-pick-02.flac": [
+    "C5_s6_02.wav",
+    "b7ce5c3cec2d3aff7aa24a7e532de982d0afd0f0c431b2af39e9601e6bc6332d"
+  ],
+  "72-pick-03.flac": [
+    "C5_s6_03.wav",
+    "0ffeb369904f280af7fceba1a1f29bb780a4218943de71059fd7b04aeb1bc7bc"
+  ],
+  "72-pick-04.flac": [
+    "C5_s6_04.wav",
+    "80882114ebb1dbced771ac2ed672d9e135fc3dc8006878f537107f295101e0e4"
+  ],
+  "72-soft-01.flac": [
+    "C5_s6_soft_01.wav",
+    "8d797a130f54587d13f9eedeb8426fec8333dae093d696606de1dc06a1945cc3"
+  ],
+  "72-soft-02.flac": [
+    "C5_s6_soft_02.wav",
+    "3db383996a5241e29279454fe8443f34fb851fef78cf782d8100b2ddd1c57984"
+  ],
+  "50-pick-01.flac": [
+    "D3_s3_01.wav",
+    "1f4f5564973012b8e139ebce2dad79c3d2a3d8c312c395bf19e5ce4cc996c32f"
+  ],
+  "50-pick-02.flac": [
+    "D3_s3_02.wav",
+    "346e2fe068ed3a4db07d807e662f8e928b8bea8175dc51bac1d106f8e641694e"
+  ],
+  "50-pick-03.flac": [
+    "D3_s3_03.wav",
+    "b32bbc5c6d2248412ab9812ad1aeda5f84d667414967768d87b2ed9add9ccd39"
+  ],
+  "50-pick-04.flac": [
+    "D3_s3_04.wav",
+    "626ebbae9445268795bc3980336f6d05aea0a30a128be4b8e83128aca6f78d0a"
+  ],
+  "50-soft-01.flac": [
+    "D3_s3_soft_01.wav",
+    "5df0af5af483d3dc4673c5f85dac56ff726e7e9e0f85e5d707ea41336036cca6"
+  ],
+  "50-soft-02.flac": [
+    "D3_s3_soft_02.wav",
+    "3d18303167d02ed270ca905419643e37766a745fd692f790bb5ac7529c277480"
+  ],
+  "50-soft-03.flac": [
+    "D3_s3_soft_03.wav",
+    "72e5cf25157f11bc7166559315133619d812bb60592254bfa46e740638713aeb"
+  ],
+  "50-soft-04.flac": [
+    "D3_s3_soft_04.wav",
+    "4978ea65839005888abe338e75e499bea159dff9ec1441041382305a77523e67"
+  ],
+  "74-pick-01.flac": [
+    "D5_s6_01.wav",
+    "205d9d8c808f11b55cc331727307587cb8a2002cc4368b1ba355237a7d941afc"
+  ],
+  "74-pick-02.flac": [
+    "D5_s6_02.wav",
+    "7022380ea8c9f3cf4926c060131a571f697f3c46762e764009786f30d31465aa"
+  ],
+  "74-pick-03.flac": [
+    "D5_s6_03.wav",
+    "4ffdbf95c8a69d4f06aad59742ca469d2fde56d9523513c5178271982414f0af"
+  ],
+  "74-soft-01.flac": [
+    "D5_s6_soft_01.wav",
+    "b5f00ed297657be5a5273e503a2d825120b3c7246f0360581af2394f74f06afa"
+  ],
+  "40-pick-01.flac": [
+    "E2_s1_01.wav",
+    "d22d19283264b81f9d250e83fe7fa167553e908becca84fe614f7f69cedbf78c"
+  ],
+  "40-pick-02.flac": [
+    "E2_s1_02.wav",
+    "e3123407017b9d82ef5babbc5b3f9840db3cb95e6f9146e1ad0973e624cb3d83"
+  ],
+  "40-pick-03.flac": [
+    "E2_s1_03.wav",
+    "6d888f39f223e993d3ae0b65d8a96016650fa77cbed32bb4bbdf24037492e2a5"
+  ],
+  "40-pick-04.flac": [
+    "E2_s1_04.wav",
+    "7d687d193dae7ae578052653c4e888f8dac616681d4a318ec85ce0d489379f2a"
+  ],
+  "40-soft-01.flac": [
+    "E2_s1_soft_01.wav",
+    "88092a89e28e7d490ff46354cf9cc6fea03f2e505a2802e7447fa3406d751a0a"
+  ],
+  "40-soft-02.flac": [
+    "E2_s1_soft_02.wav",
+    "d4c56141b8aac479cccca6e68b4a0c9a6d738fe28764ff184ce45af7f37ef330"
+  ],
+  "40-soft-03.flac": [
+    "E2_s1_soft_03.wav",
+    "b86879036cb74a54308212b7d4b6d20ead72ed13ec242e9555edf99ebdedd141"
+  ],
+  "40-soft-04.flac": [
+    "E2_s1_soft_04.wav",
+    "f4de0a1cdc2748d9712550d00dac8c9dd0f758b503dbcde4b5c9ebdfce966789"
+  ],
+  "52-pick-01.flac": [
+    "E3_s3_01.wav",
+    "386016d2c3a3343bda31d0dca70230da7e84364d546c73806251ac9c54449066"
+  ],
+  "52-pick-02.flac": [
+    "E3_s3_02.wav",
+    "d7361c4f1f9c135b9c9cf45a0f0ea8d7a3896fd2b9231f2e9493c4d54e9b9133"
+  ],
+  "52-pick-03.flac": [
+    "E3_s3_03.wav",
+    "1f57149ad7055a498bc6b4cd470b17ba0eac288781b45ac29dae23236131485f"
+  ],
+  "52-pick-04.flac": [
+    "E3_s3_04.wav",
+    "4297162c867d672f9d40d4e537b27014f708076a29f1c3cb79ee9cb9b11cbc42"
+  ],
+  "52-soft-01.flac": [
+    "E3_s3_soft_01.wav",
+    "7080031ad214f8fbb967d383bd16f6a1e2fb5bfd2fcb3d7af42f34bfcc83a106"
+  ],
+  "52-soft-02.flac": [
+    "E3_s3_soft_02.wav",
+    "5312a1c3ac6cd08e1b82918b1a074795f14905083fa5f8611c25b45ff803afea"
+  ],
+  "52-soft-03.flac": [
+    "E3_s3_soft_03.wav",
+    "d6d71b836b88fe3e6db57f8e793ed95290c9e27b6275a642b2a66c49640b9129"
+  ],
+  "52-soft-04.flac": [
+    "E3_s3_soft_04.wav",
+    "34229ddafd4c5e1ed751384322d9a2c19244c29cabc7d0eabefad7b1949e8b6b"
+  ],
+  "64-pick-01.flac": [
+    "E4_s6_01.wav",
+    "35220bf89a3d108581dbf54c1cca79c791dd7b2269e0f7e9a89edc5fb99c00b5"
+  ],
+  "64-pick-02.flac": [
+    "E4_s6_02.wav",
+    "111eca1cfdeb464688b3b8687bd6a9b2a430feeb7fa100d628f2fe98e7654225"
+  ],
+  "64-pick-03.flac": [
+    "E4_s6_03.wav",
+    "088851724a8305e65bf04dcf33292e0e66770ae5d7cb478b03951dc5f60091ce"
+  ],
+  "64-pick-04.flac": [
+    "E4_s6_04.wav",
+    "a8222c5871fb9638f09340528f21526d4cfb0ce022f427c2c1d57c72166a0510"
+  ],
+  "64-soft-01.flac": [
+    "E4_s6_soft_01.wav",
+    "4628e3ea9e174991b0ee7e66ce7537ffa31228e111d40c63eae25082a350d5eb"
+  ],
+  "64-soft-02.flac": [
+    "E4_s6_soft_02.wav",
+    "c0845c86e6c2b7074c1a273b457f940fe2a5e570f09385912059fcd1e922be29"
+  ],
+  "64-soft-03.flac": [
+    "E4_s6_soft_03.wav",
+    "a4eb5ee0b0b5db94b04e5363df93dfb4243269eb11f4df567226a198e8b852b3"
+  ],
+  "64-soft-04.flac": [
+    "E4_s6_soft_04.wav",
+    "d33842f4d87d18051a17b13788ed9af271b45942ab0c16aa8d779782b1a3ea9f"
+  ],
+  "41-pick-01.flac": [
+    "F2_s1_01.wav",
+    "c3144694a6cd51cac58c61bf522426c6f947e2a47cf5b9d76c2c9437cee39e62"
+  ],
+  "41-pick-02.flac": [
+    "F2_s1_02.wav",
+    "65f53a301c4b05dd073f700c4053975abcde0f8de675b626679fd3b8ace50513"
+  ],
+  "41-pick-03.flac": [
+    "F2_s1_03.wav",
+    "c720bff68394c859d6ba0c90ed36bf3eee8f3a5d251eb2c8b9ce674606e460ac"
+  ],
+  "41-pick-04.flac": [
+    "F2_s1_04.wav",
+    "94b863bd39cbc41909980258e7502765cc1fb576e2724625fe6145fdd0a76363"
+  ],
+  "41-soft-01.flac": [
+    "F2_s1_soft_01.wav",
+    "e9818d414c2f9a61cc37c2cde9c7e50701192c8516622a9acc127e56e1e84e1c"
+  ],
+  "41-soft-02.flac": [
+    "F2_s1_soft_02.wav",
+    "d20335478d16b7442dde56351114baf93bc5ec43d960b47e4d32979b418ef161"
+  ],
+  "41-soft-03.flac": [
+    "F2_s1_soft_03.wav",
+    "97f40fd56cbe22df607fe6712ece2775e364f6c38a73efe43c775cc8401f6a7d"
+  ],
+  "41-soft-04.flac": [
+    "F2_s1_soft_04.wav",
+    "9e1fc41abb85e1f503c30ade312e4c4a545a289f86c95e8629296fa458731d03"
+  ],
+  "77-pick-01.flac": [
+    "F5_s6_01.wav",
+    "4623eaace02e9cffcdbdf97642b1045845e21cd243e792aeec68f3a567a377cf"
+  ],
+  "77-pick-02.flac": [
+    "F5_s6_02.wav",
+    "4fc464550d743bbc4954386d86db6e844dcb05c4117c6af247538410de4936d5"
+  ],
+  "77-pick-03.flac": [
+    "F5_s6_03.wav",
+    "5cc0bf0e7f1a23144cacda1e007419ef266904122983e98bd53d67233930ae27"
+  ],
+  "77-pick-04.flac": [
+    "F5_s6_04.wav",
+    "01a7da36330bfdd280dda14dc96fdb39630aa5a85ea28b14f20d77674f7c328e"
+  ],
+  "80-pick-01.flac": [
+    "G#5_s6_01.wav",
+    "44a53ceccdfaf30ac21761f1397a9854cab9af12f784cc04ca93169e436c6196"
+  ],
+  "80-pick-02.flac": [
+    "G#5_s6_02.wav",
+    "f198adfece199aeade5cad645926f468e4aaf08cd79a9fe2768a3452b52df282"
+  ],
+  "80-pick-03.flac": [
+    "G#5_s6_03.wav",
+    "b7503d2f1c2576642c9a46e12be7f6050f7311adbb35b905f05f5b8c458316d9"
+  ],
+  "80-pick-04.flac": [
+    "G#5_s6_04.wav",
+    "ae1e8c68ebcb9ebfcabf03615560bf5eb23540a126be3c22b064dc880e64fb62"
+  ],
+  "55-pick-01.flac": [
+    "G3_s4_01.wav",
+    "f53053d59fa1dcac2f77637b143d8432e40f6d3c5963226539de4e354753da81"
+  ],
+  "55-pick-02.flac": [
+    "G3_s4_02.wav",
+    "380495509d0ead31046ab885ad79dfe37d8f6dca46578a36a6efcd59c367a4a0"
+  ],
+  "55-pick-03.flac": [
+    "G3_s4_03.wav",
+    "f5f5320acd3d3be45bf7fd0d2f10efe09b3fe8ade1e81804420ca37a48660343"
+  ],
+  "55-pick-04.flac": [
+    "G3_s4_04.wav",
+    "1b939db5f904ecf2a2f7834b61056fd120d41e823824861912789ceb0cc8f0f7"
+  ],
+  "55-soft-01.flac": [
+    "G3_s4_soft_01.wav",
+    "94d23c03e9f2c2de8aeecd96373bd254b6fb64cc5d19b5fec8d95707d21dcb99"
+  ],
+  "55-soft-02.flac": [
+    "G3_s4_soft_02.wav",
+    "7ada58eea998f856cb0e0287979deacbd38e1f4e79e0c4759168de9a177ec75e"
+  ],
+  "55-soft-03.flac": [
+    "G3_s4_soft_03.wav",
+    "4ebcfdf4a59c72d2b7bd977e7361263392aeb6642758e950895d1b7e438fa3ea"
+  ],
+  "55-soft-04.flac": [
+    "G3_s4_soft_04.wav",
+    "52ea2fd6adb7bdaf1ecaa4900dc70bc82834e69c1287b1fdb964dd491504253c"
+  ],
+  "67-pick-01.flac": [
+    "G4_s6_01.wav",
+    "4b23a96e0344f3efa001d23a9cca73b3c9d806df28e0777690fd9be928b444a3"
+  ],
+  "67-pick-02.flac": [
+    "G4_s6_02.wav",
+    "63bda2ab33b8976e0d7b68c26b617318749d262db4f0ec3a92d712e5297f81f9"
+  ],
+  "67-pick-03.flac": [
+    "G4_s6_03.wav",
+    "d172cb14580a4a5ed23e310ab475ae6e6b0d298f2279a931869cf6fcd13153d5"
+  ],
+  "67-pick-04.flac": [
+    "G4_s6_04.wav",
+    "60cbab6307ef05eb5cc89166292d834f36a91d59ea2dcfd9d19d5dfc5a45aec9"
+  ]
+}

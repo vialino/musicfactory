@@ -22,7 +22,7 @@ TOOLS = [
                                    **{p:TRACK for p in PARTS}}})]
 
 
-def create(args):
+def build_project(args):
     bpm = args['bpm']
     if type(bpm)!=int or not 50<=bpm<=220 or set(args)-set(PARTS)-{'bpm'}:
         raise ValueError()
@@ -50,12 +50,21 @@ def create(args):
         raise ValueError()
     project = dict(version=1, title='Untitled', bars=bars, bpm=bpm, master=-8,
                    words='', form=False, tracks=tracks)
+    return project
+
+
+def save_project(project):
     OUTPUT.mkdir(mode=0o700, exist_ok=True)
     if OUTPUT.resolve()!=OUTPUT or sum(1 for _ in OUTPUT.iterdir())>=100:
         raise ValueError()
     name = secrets.token_hex(12)+'.musicfactory'
     with (OUTPUT/name).open('x',encoding='utf8') as file:
         json.dump(project,file,allow_nan=False)
+    return OUTPUT/name
+
+
+def create(args):
+    name = save_project(build_project(args)).name
     return 'Open generated/'+name+' in Music Factory.'
 
 

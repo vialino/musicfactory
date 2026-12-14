@@ -77,3 +77,27 @@ class Studio(unittest.TestCase):
             paths=list(Path(tmp).glob('*.musicfactory'))
             self.assertEqual(len(paths),2)
             self.assertEqual(json.loads(paths[0].read_text())['tracks'][2]['notes'],args['keys'])
+
+    def test_bundled_guitar(self):
+        import hashlib
+        root = Path(__file__).parent / 'fsbs'
+        manifest = json.loads((root/'manifest.json').read_text())
+        self.assertEqual(len(manifest),122)
+        for name, (_, digest) in manifest.items():
+            path = root/name
+            self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), digest)
+            self.assertGreater(abs(engine.sample(path)).max(), .1)
+        self.assertEqual(len(engine.FSBS),19)
+        with patch.object(engine,'STANDARD',False), tempfile.TemporaryDirectory() as tmp:
+            with patch.object(engine,'CACHE',Path(tmp)):
+                mid=server.midi(dict(part='guitar',bpm=110,notes=[[0,40,.25,54],[1,40,.5,99]]))
+                for preset in range(5):
+                    self.assertGreater(abs(engine.render('guitar',mid,preset)).max(),.01)
+
+    def test_preview(self):
+        import compose, wave, io
+        project=mcp.build_project(dict(bpm=120,guitar=[[0,55,1,80]],keys=[[1,60,1,80]]))
+        with wave.open(io.BytesIO(compose.preview(project))) as result:
+            self.assertEqual(result.getnchannels(),2)
+            self.assertEqual(result.getframerate(),44100)
+            self.assertTrue(any(result.readframes(result.getnframes())))

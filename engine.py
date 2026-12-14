@@ -43,13 +43,18 @@ def tone(di, cabinet, gain, room, echo):
                     attack_ms=13, release_ms=85)])(di, RATE)
     # Oversample the asymmetric drive stage and filter before decimation.
     up = np.arange(pre.shape[1]*3)/3
-    ir = read(CACHE / (cabinet + '.wav')).mean(0)
+    impulse = CACHE / (cabinet + '.wav')
+    ir = read(impulse).mean(0) if impulse.exists() else None
     out = []
     for channel in pre:
         x = np.interp(up, np.arange(len(channel)), channel)
         y = np.tanh(gain*x+.09)-np.tanh(.09)
         y = Pedalboard([LowpassFilter(12500), LowpassFilter(10500)])(y.astype('f'), RATE*3)
-        out.append(np.convolve(y[::3], ir)[:di.shape[1]])
+        if ir is None:
+            cutoff = {'1x12_open':5200, '2x12_closed':4400, '4x12_straight':3500}[cabinet]
+            out.append(Pedalboard([LowpassFilter(cutoff), LowpassFilter(cutoff)])(y[::3].copy(), RATE))
+        else:
+            out.append(np.convolve(y[::3], ir)[:di.shape[1]])
     a = np.array(out, dtype='f')
     a /= max(1e-8,np.max(abs(a)))
     a = a * .88 + a[::-1] * .12
@@ -109,6 +114,19 @@ def place(dst,src,offset,duration,gain,shift=0,tail=.06):
 
 
 def guitar_voice(out,n,v,start,duration,count,octave,cents=0):
+    if not STANDARD:
+        target = n+octave
+        root = min(FSBS, key=lambda key: abs(key-target))
+        takes = FSBS[root]
+        choices = takes.get('soft') if v<75 else None
+        choices = choices or takes['pick']
+        x = sample(choices[(count+octave//12)%len(choices)])
+        # Direct mono pickup. Keep the pick attack and damp short notes.
+        if duration < .15:
+            x = x[:,:11025]*np.exp(-np.arange(min(x.shape[1],11025))*17/SR)
+        place(out,x,round(start*SR),duration,.38*(v/108)**1.35,
+              target-root+cents/100,.025 if duration<.15 else .12)
+        return
     mute=duration<.127
     art=('Mute_' if mute else 'Sus_')+('Up' if int(start*3.87+.5)%2 else 'Down')
     root=min(76,max(40,n+octave))
@@ -123,11 +141,21 @@ def guitar_voice(out,n,v,start,duration,count,octave,cents=0):
 
 
 
+STANDARD = (SAMPLES/'Sus_Down').is_dir() and (CACHE/'2x12_closed.wav').is_file()
+FSBS = {}
+for path in sorted((CACHE.parent/'fsbs').glob('*.flac')):
+    key, layer, take = path.stem.split('-')
+    FSBS.setdefault(int(key),{}).setdefault(layer,[]).append(path)
+if not STANDARD and FSBS:
+    OPTIONS['guitar'] = ['FSBS · '+label for label in
+                         ('Silver Jangle','Velvet','Chime 12','Amber Crunch','Soft Clean')]
+
+
 def available(part):
     if part == 'keys':
         return bool(MAP)
     if part == 'guitar':
-        return SAMPLES.is_dir() and (CACHE/'2x12_closed.wav').is_file()
+        return STANDARD or bool(FSBS)
     return (BANK/('dark-23-mp-1.wav' if part == 'bass' else 'soft-36-0.flac')).is_file()
 
 

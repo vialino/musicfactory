@@ -19,3 +19,13 @@
 !/studio/style.css
 !/test_factory.py
 !/AGENTS.md
+!/.agents/
+!/.agents/skills/
+!/.agents/skills/music-factory/
+!/.agents/skills/music-factory/SKILL.md
+!/.agents/skills/music-factory/agents/
+!/.agents/skills/music-factory/agents/openai.yaml
+!/compose.py
+!/fsbs/
+!/fsbs/manifest.json
+!/fsbs/*.flac

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Music Factory"
+  short_description: "Compose local projects and render WAV previews"
+  default_prompt: "Use $music-factory to make a guitar-led arrangement and a WAV preview."
