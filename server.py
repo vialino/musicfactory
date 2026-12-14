@@ -32,10 +32,10 @@ def midi(data):
 
 
 ROOT = Path(__file__).resolve().parent
-FILES = {'/': ('studio/index.html', 'text/html; charset=utf-8'),
+FILES = {'/credits-es': ('CREDITOS.md', 'text/plain; charset=utf-8'),'/': ('studio/index.html', 'text/html; charset=utf-8'),
          '/credits': ('CREDITS.md', 'text/plain; charset=utf-8'),
          '/style.css': ('studio/style.css', 'text/css')}
-for script in ('audio', 'studio', 'capture'):
+for script in ('audio', 'studio', 'capture', 'i18n'):
     FILES['/'+script+'.js'] = ('studio/'+script+'.js', 'text/javascript')
 lock = threading.Lock()
 
@@ -112,6 +112,6 @@ class Handler(BaseHTTPRequestHandler):
 if __name__ == '__main__':
     import webbrowser
     with ThreadingHTTPServer(('127.0.0.1',18764),Handler) as server:
-        print('Open http://127.0.0.1:18764/  |  Ctrl+C stops the studio')
+        print('Open / Abrir http://127.0.0.1:18764/  |  Ctrl+C to stop / para cerrar')
         webbrowser.open('http://127.0.0.1:18764/')
         server.serve_forever()

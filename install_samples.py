@@ -37,7 +37,7 @@ def install():
                 dest = CACHE / 'studio' / Path(member.name).name
                 dest.write_bytes(package.extractfile(member).read())
     (CACHE/'complete').touch()
-    print('Installed keys, drums, bass and cabinets. See README for optional guitar.')
+    print('Keys, drums, bass and cabinets installed. / Teclados, batería, bajo y pantallas instalados.')
 
 
 if __name__ == '__main__':

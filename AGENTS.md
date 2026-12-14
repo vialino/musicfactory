@@ -7,3 +7,5 @@ When asked to install Music Factory, run setup from this repository. Leave the u
 3. Setup installs pinned wheels into .venv, checks dependencies, verifies sound files, and runs tests. Do not disable hash or TLS checks. Exit 2 after successful tests means optional samples failed. Report that clearly and retry the download or offer `--setup --basic`. Standard Guitar requires a separate personal download per README.
 4. Report test results and how to start the studio. On Windows use Start.cmd. On macOS or Linux use `.venv/bin/python -I launch.py`. Do not publish or upload files.
 5. If asked to connect Codex, follow README using the absolute interpreter and script paths printed by setup. Check for an existing music-factory entry before registering. Verify with `codex mcp list` and tell the user to reopen Codex if needed.
+
+For Spanish speakers, follow LEEME.md and explain setup and results in Spanish. The music-factory skill works directly, without registering MCP.

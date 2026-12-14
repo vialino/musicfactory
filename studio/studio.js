@@ -1,10 +1,25 @@
 'use strict';
 let song,config,selected=0,busy=false,db,saveTimer,revision=0
-const ids=['guitar','bass','keys','drums','voice'],names=['Guitar','Bass','Keys','Drums','Vocals']
+const ids=['guitar','bass','keys','drums','voice']
+const trackNames=['Guitar','Bass','Keys','Drums','Vocals']
+let names=trackNames.map(tr)
+let messageKey='', saveKey=''
+function savedStatus(key){saveKey=key;$('saved').textContent=tr(key)}
+$('language').onchange=e=>{
+  if(busy||rec||requestingMic){e.target.value=language;return}
+  language=e.target.value
+  try{localStorage.setItem('musicFactoryLanguage',language)}catch{}
+  localizeShell()
+  names=trackNames.map(tr)
+  savedStatus(saveKey)
+  $('msg').textContent=tr(messageKey)
+  $('expand').textContent=document.querySelector('.lyrics.full')?tr('Collapse ↙'):tr('Expand ↗')
+  if(song)draw()
+}
 const colors=['#ffc16d','#bda2ff','#6dd9ce','#8bb7ff','#f08eab']
 const defaults=[-1.3,-1.9,-3,-4.3,0]
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
-function notice(s,error=false){$('msg').textContent=s;$('msg').classList.toggle('err',error)}
+function notice(s,error=false){messageKey=s;$('msg').textContent=tr(s);$('msg').classList.toggle('err',error)}
 async function task(label,fn){
   if(busy||rec)return
   busy=true;notice(label);document.body.classList.add('busy')
@@ -22,7 +37,7 @@ async function request(path,data){
   return r.headers.get('Content-Type').includes('json')?r.json():r.blob()
 }
 function blank(){
-  return {version:1,title:'Untitled',bpm:100,bars:8,form:false,master:-8,words:'',
+  return {version:1,title:tr('Untitled'),bpm:100,bars:8,form:false,master:-8,words:'',
     tracks:ids.map((part,i)=>({part,volume:defaults[i],mute:false,solo:false,pan:0,offset:0,preset:0,
       notes:[],asset:null,label:'',raw:null,history:[]}))}
 }
@@ -43,14 +58,14 @@ function connect(){
   })
 }
 function changed(){
-  $('saved').textContent='· Saving…'
+  savedStatus('· Saving…')
   clearTimeout(saveTimer);const id=++revision
   saveTimer=setTimeout(()=>{
-    if(!db){$('saved').textContent='· Use Save project';return}
+    if(!db){savedStatus('· Use Save project');return}
     const tx=db.transaction('session','readwrite')
     tx.objectStore('session').put(project(),'current')
-    tx.oncomplete=()=>{if(id===revision)$('saved').textContent='· Saved here'}
-    tx.onabort=()=>{$('saved').textContent='· Use Save project'}
+    tx.oncomplete=()=>{if(id===revision)savedStatus('· Saved here')}
+    tx.onabort=()=>{savedStatus('· Use Save project')}
   },250)
 }
 async function dataURL(blob){
@@ -118,13 +133,13 @@ function choose(accept,run){
   const input=$('file');input.value='';input.accept=accept
   input.onchange=()=>{if(input.files[0]?.size>134217728)return notice('Maximum file size is 128 MiB',true);if(input.files[0])task('Importing…',()=>run(input.files[0]))};input.click()
 }
-function name(t){return t.label||config.options[t.part]?.[t.preset]||'Record or import'}
+function name(t){return t.label||tr(config.options[t.part]?.[t.preset]||'Record or import')}
 function draw(){
   $('tracks').innerHTML=song.tracks.map((t,i)=>`<div class="line ${i===selected?'chosen':''}" style="--c:${colors[i]}">
   <div class="strip"><div class="part"><b>${names[i]}</b><small>${esc(name(t))}</small></div>
-  <button title="Mute ${names[i]}" class="mute ${t.mute?'active':''}">M</button><button title="Solo ${names[i]}" class="solo ${t.solo?'active':''}">S</button>
-  <div class="slider"><input aria-label="${names[i]} volume" type="range" min="-60" max="6" step=".1" value="${t.volume}"><small>${t.volume.toFixed(1)} dB</small></div></div>
-  <div class="lane"><canvas></canvas><span>${t.buffer?'':i===4?'＋   Record vocals or import audio':'＋   Write notes or import a tune'}</span></div></div>`).join('')
+  <button title="${tr('Mute')} ${names[i]}" class="mute ${t.mute?'active':''}">M</button><button title="${tr('Solo')} ${names[i]}" class="solo ${t.solo?'active':''}">S</button>
+  <div class="slider"><input aria-label="${language==='es'?'Volumen de '+names[i]:names[i]+' volume'}" type="range" min="-60" max="6" step=".1" value="${t.volume}"><small>${t.volume.toFixed(1)} dB</small></div></div>
+  <div class="lane"><canvas></canvas><span>${t.buffer?'':i===4?tr('＋   Record vocals or import audio'):tr('＋   Write notes or import a tune')}</span></div></div>`).join('')
   document.querySelectorAll('.strip').forEach((el,i)=>{
     const t=song.tracks[i]
     el.onclick=e=>{if(e.target.closest('button,input'))return;selectTrack(i)}
@@ -140,10 +155,10 @@ function draw(){
   $('tracks').style.setProperty('--bar',100/bars+'%')
   $('sections').replaceChildren()
   let at=0
-  const sections=Array.from({length:Math.ceil(bars/4)},(_,i)=>['Bar '+(1+i*4),Math.min(4,bars-4*i)])
+  const sections=Array.from({length:Math.ceil(bars/4)},(_,i)=>[tr('Bar')+' '+(1+i*4),Math.min(4,bars-4*i)])
   for(const [title,count] of sections){
     const btn=document.createElement('button'),start=at*240/song.bpm
-    btn.textContent=title;btn.style.width=(100*count/bars)+'%';btn.onclick=()=>seek(start);$('sections').append(btn);at+=count
+    btn.textContent=tr(title);btn.style.width=(100*count/bars)+'%';btn.onclick=()=>seek(start);$('sections').append(btn);at+=count
   }
   details();dim();paint()
 }
@@ -178,14 +193,14 @@ function animate(){
     $('time').textContent=clockText(p);$('end').textContent=clockText(d)
     if(document.querySelector('.lyrics.full')){
       $('counter').textContent=rec?$('msg').textContent:clockText(p)+' / '+clockText(d)
-      $('sing').textContent=rec?'■ Finish take':'● Record vocals'
+      $('sing').textContent=rec?tr('■ Finish take'):tr('● Record vocals')
       $('practice').disabled=!!rec
-      $('practice').textContent=live?'Ⅱ Pause':'▶ Rehearse'
+      $('practice').textContent=live?tr('Ⅱ Pause'):tr('▶ Rehearse')
       $('rewindVoice').disabled=!!rec
     }
     if(rec){
       const left=Math.ceil((rec.at-ctx.currentTime)*song.bpm/60)
-      notice(left>0?'Count in · '+left:'Recording · '+clockText(Math.max(0,p-rec.start)))
+      notice(left>0?tr('Count in · ')+left:tr('Recording · ')+clockText(Math.max(0,p-rec.start)))
       if(p>=300)finishRecording().catch(e=>notice(e.message,true))
     }else if(live&&p>=d){stop(true);if(looping)play()}
   }
@@ -193,19 +208,19 @@ function animate(){
 }
 
 function modal(title,html){
-  $('heading').textContent=title;$('body').innerHTML=html;$('dialog').showModal()
+  $('heading').textContent=tr(title);$('body').innerHTML=html;$('dialog').showModal()
 }
 function details(){
   const t=song.tracks[selected],options=config.options[t.part],isAudio=!!t.raw
   $('details').innerHTML=`<div class="row"><b style="color:${colors[selected]}">${names[selected]}</b>
-  ${options&&!isAudio?`<select id="instrument" aria-label="Instrument voice">${options.map((n,i)=>`<option value="${i}" ${i===t.preset?'selected':''}>${esc(n)}</option>`).join('')}</select>`:`<small>${esc(name(t))}</small>`}</div>`
-  $('tools').innerHTML=`<button id="import">↑ Import ${options?'MIDI / audio':'audio'}</button>
-   ${options?'<button id="notes">Edit notes</button>':''}
-   ${t.notes.length?'<button id="vary">New variation</button><button id="mid">↓ MIDI</button>':''}
-   <button id="record">● Record</button>
-   ${t.history.length?'<button id="takes">Takes ('+t.history.length+')</button>':''}
-   ${t.buffer?'<button id="stem">↓ Stem</button><label>Start ms <input id="shift" type="number" step="10" min="-299990" max="299990" value="'+Math.round(t.offset*1000)+'"></label>':''}
-   <label>Pan <input type="range" min="-1" max="1" step=".05" value="${t.pan}" id="pan" style="width:82px"></label>`
+  ${options&&!isAudio?`<select id="instrument" aria-label="${tr('Instrument voice')}">${options.map((n,i)=>`<option value="${i}" ${i===t.preset?'selected':''}>${esc(tr(n))}</option>`).join('')}</select>`:`<small>${esc(name(t))}</small>`}</div>`
+  $('tools').innerHTML=`<button id="import">${tr(options?'↑ Import MIDI / audio':'↑ Import audio')}</button>
+   ${options?'<button id="notes">' + tr('Edit notes') + '</button>':''}
+   ${t.notes.length?'<button id="vary">' + tr('New variation') + '</button><button id="mid">↓ MIDI</button>':''}
+   <button id="record">${tr('● Record')}</button>
+   ${t.history.length?'<button id="takes">' + tr('Takes') + ' ('+t.history.length+')</button>':''}
+   ${t.buffer?'<button id="stem">' + tr('↓ Stem') + '</button><label>' + tr('Start ms') + ' <input id="shift" type="number" step="10" min="-299990" max="299990" value="'+Math.round(t.offset*1000)+'"></label>':''}
+   <label>${tr('Pan')} <input type="range" min="-1" max="1" step=".05" value="${t.pan}" id="pan" style="width:82px"></label>`
   $('pan').oninput=e=>{t.pan=+e.target.value;changed();updateLevels()}
   if($('shift'))$('shift').onchange=e=>{
     stop();t.offset=Math.min(300-t.buffer.duration,Math.max(-t.buffer.duration+.1,+e.target.value/1000))
@@ -213,9 +228,9 @@ function details(){
   }
   $('record').onclick=async()=>{
     if(busy||requestingMic)return
-    if(!rec&&!confirm('Record from the playhead with a four-beat count-in? Wear headphones. Your take stays on this computer.'))return
+    if(!rec&&!confirm(tr('Record from the playhead with a four-beat count-in? Wear headphones. Your take stays on this computer.')))return
     requestingMic=true
-    try{if(rec)await finishRecording();else await recordTake(t)}catch(e){notice('Microphone · '+e.message,true)}
+    try{if(rec)await finishRecording();else await recordTake(t)}catch(e){notice(tr('Microphone · ')+e.message,true)}
     finally{requestingMic=false}
   }
   if($('instrument'))$('instrument').onchange=e=>task('Changing voice…',async()=>{
@@ -240,24 +255,24 @@ function details(){
   if($('mid'))$('mid').onclick=()=>task('Preparing MIDI…',async()=>download(await request('midi',payload(t)),t.part+'.mid'))
   if($('stem'))$('stem').onclick=()=>download(wav(Array.from({length:t.buffer.numberOfChannels},(_,j)=>t.buffer.getChannelData(j)),t.buffer.sampleRate),song.title+'-'+t.part+'.wav')
   if($('takes'))$('takes').onclick=()=>{
-    modal('Earlier takes',t.history.map((x,i)=>`<p><button data-take="${i}">Restore</button> &nbsp; ${i+1} · ${esc(name(x))} · ${x.raw?'Audio':x.notes.length+' notes'}</p>`).join(''))
+    modal('Earlier takes',t.history.map((x,i)=>`<p><button data-take="${i}">${tr('Restore')}</button> &nbsp; ${i+1} · ${esc(name(x))} · ${x.raw?'Audio':x.notes.length+tr(' notes')}</p>`).join(''))
     document.querySelectorAll('[data-take]').forEach(btn=>btn.onclick=()=>{
       $('dialog').close();task('Restoring take…',()=>replace(t,t.history[+btn.dataset.take]))
     })
   }
 }
-function noteName(n){return ['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'][n%12]+(Math.floor(n/12)-1)}
+function noteName(n){return (language==='es'?['Do','Do♯','Re','Re♯','Mi','Fa','Fa♯','Sol','Sol♯','La','La♯','Si']:['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'])[n%12]+(Math.floor(n/12)-1)}
 function editor(t){
   stop()
   const drum=t.part==='drums',kit={36:'Kick',37:'Side',38:'Snare',41:'Low',42:'Hat',45:'Mid',47:'High',49:'Crash'}
   let list=structuredClone(t.notes),bar=Math.min(song.bars-1,Math.floor(offset*song.bpm/240)),base={guitar:43,bass:23,keys:50,drums:36}[t.part]
   let undo=[]
-  modal('Write · '+names[selected],`<div class="actions"><button id="prev">‹</button><label>Bar <input id="bar" type="number" min="1" max="120" value="${bar+1}"></label><button id="next">›</button>
+  modal(tr('Write · ')+names[selected],`<div class="actions"><button id="prev">‹</button><label>${tr('Bar')} <input id="bar" type="number" min="1" max="120" value="${bar+1}"></label><button id="next">›</button>
   ${drum?'':'<button id="low">− Oct</button><button id="high">+ Oct</button>'}
-  <label>Length <select id="length"><option value=".25">1/16</option><option value=".5" selected>1/8</option><option value="1">1/4</option><option value="2">1/2</option><option value="4">Whole</option></select></label>
-  <label>Velocity <input id="vel" type="number" value="86" min="1" max="127"></label></div>
+  <label>${tr('Length')} <select id="length"><option value=".25">1/16</option><option value=".5" selected>1/8</option><option value="1">1/4</option><option value="2">1/2</option><option value="4">${tr('Whole')}</option></select></label>
+  <label>${tr('Velocity')} <input id="vel" type="number" value="86" min="1" max="127"></label></div>
   <canvas id="grid" width="840"></canvas>
-  <div class="actions"><button id="undo">Undo</button><button id="duplicate">Copy to next bar</button><button id="clearBar">Clear bar</button><button id="clear">Clear part</button><button id="apply" class="primary">Apply notes</button></div><p id="count"></p>`)
+  <div class="actions"><button id="undo">${tr('Undo')}</button><button id="duplicate">${tr('Copy to next bar')}</button><button id="clearBar">${tr('Clear bar')}</button><button id="clear">${tr('Clear part')}</button><button id="apply" class="primary">${tr('Apply notes')}</button></div><p id="count"></p>`)
   const grid=$('grid'),g=grid.getContext('2d'),rows=drum?8:24,h=drum?34:18
   grid.height=rows*h
   function pitches(){return drum?Object.keys(kit).map(Number).reverse():Array.from({length:rows},(_,i)=>base+rows-1-i)}
@@ -266,7 +281,7 @@ function editor(t){
     pitches().forEach((n,j)=>{
       const y=j*h
       g.fillStyle='#252934';g.fillRect(0,y,840,h)
-      g.fillStyle='#ccc';g.fillText(drum?kit[n]:noteName(n),5,y+h*.7)
+      g.fillStyle='#ccc';g.fillText(drum?tr(kit[n]):noteName(n),5,y+h*.7)
       for(let k=0;k<16;k++){
         g.fillStyle=k%4===0?'#414959':noteName(n).includes('♯')?'#191c24':'#2e3440'
         g.fillRect(56+k*49,y,48,h-1)
@@ -278,7 +293,7 @@ function editor(t){
         g.fillStyle=colors[selected];g.fillRect(Math.max(56,x),j*h+1,Math.max(3,Math.min(840,x+d*196)-Math.max(56,x)-2),h-3)
       }
     }
-    $('count').textContent=list.length+' notes · Click a cell to add a note or an existing note to remove it. Each column is a sixteenth note.'
+    $('count').textContent=list.length+(language==='es'?' notas · Pulsa una celda para añadir una nota o una nota para quitarla. Cada columna equivale a una semicorchea.':' notes · Click a cell to add a note or an existing note to remove it. Each column is a sixteenth note.')
   }
   function checkpoint(){undo.push(structuredClone(list));if(undo.length>24)undo.shift()}
   grid.onclick=e=>{
@@ -320,7 +335,7 @@ $('words').oninput=e=>{song.words=e.target.value;changed()}
 let requestingMic=false
 $('expand').onclick=()=>{
   const full=document.querySelector('.lyrics').classList.toggle('full')
-  $('expand').textContent=full?'Collapse ↙':'Expand ↗'
+  $('expand').textContent=full?tr('Collapse ↙'):tr('Expand ↗')
   if(full&&!rec)selectTrack(4)
 }
 $('rewindVoice').onclick=()=>stop(true)
@@ -340,7 +355,7 @@ $('bpm').onchange=e=>{
   e.target.value=song.bpm
   if(!Number.isInteger(bpm)||bpm<50||bpm>220)return notice('Choose 50 to 220 BPM.',true)
   if(bpm===song.bpm)return
-  if(song.tracks.some(t=>t.raw)&&!confirm('Audio and microphone takes stay at their recorded speed. Change MIDI tempo?'))return
+  if(song.tracks.some(t=>t.raw)&&!confirm(tr('Audio and microphone takes stay at their recorded speed. Change MIDI tempo?')))return
   task('Changing tempo…',async()=>{
     const p=project();p.bpm=bpm
     for(const t of p.tracks)t.asset=null
@@ -350,18 +365,21 @@ $('bpm').onchange=e=>{
 $('save').onclick=()=>task('Saving project…',saveProject)
 $('open').onclick=()=>choose('.musicfactory,.json',async f=>{
   if(f.size>134217728)throw Error('Project exceeds 128 MiB')
-  if(confirm('Replace this session? Save your current project first if needed.'))await load(JSON.parse(await f.text()))
+  if(confirm(tr('Replace this session? Save your current project first if needed.')))await load(JSON.parse(await f.text()))
 })
 $('new').onclick=()=>{
-  modal('New song',`<p>Save your current project before starting over. A new song replaces this browser’s autosave.</p><div class="actions"><label>Bars <input type="number" value="8" min="1" max="120" id="bars"></label><label>Tempo <input type="number" id="speed" min="50" max="220" value="100"></label><button class="primary" id="create">Start empty</button></div><p id="warn"></p>`)
+  modal('New song',`<p>${tr('Save your current project before starting over. A new song replaces this browser’s autosave.')}</p><div class="actions"><label>${tr('Bars')} <input type="number" value="8" min="1" max="120" id="bars"></label><label>Tempo <input type="number" id="speed" min="50" max="220" value="100"></label><button class="primary" id="create">${tr('Start empty')}</button></div><p id="warn"></p>`)
   $('create').onclick=()=>{
     const p=blank();p.bars=+$('bars').value;p.bpm=+$('speed').value
-    if(!$('bars').checkValidity()||!$('speed').checkValidity()||!p.bars||!p.bpm||240*p.bars/p.bpm>300){$('warn').textContent='Use 1–120 bars at 50–220 BPM, up to 5 minutes.';return}
+    if(!$('bars').checkValidity()||!$('speed').checkValidity()||!p.bars||!p.bpm||240*p.bars/p.bpm>300){$('warn').textContent=tr('Use 1–120 bars at 50–220 BPM, up to 5 minutes.');return}
     $('dialog').close();task('Starting a new song…',()=>load(p))
   }
 }
 $('export').onclick=()=>task('Exporting mix…',exportMix)
-$('help').onclick=()=>modal('Your first song',`<p>Play with Space. Click a waveform or a section name to seek. M mutes a track and S isolates it. Turn on Click for a metronome during playback.</p>
+$('help').onclick=()=>modal('Your first song',language==='es'?`<p>Pulsa la barra espaciadora para reproducir o pausar. Pulsa una forma de onda o un compás para desplazarte. M silencia una pista y S la aísla. Activa el metrónomo para seguir el pulso.</p>
+<p>Selecciona una pista y elige su sonido. «Editar notas» muestra un compás a la vez. Importa un instrumento por archivo MIDI. El MIDI sigue el tempo del proyecto. La batería usa las notas GM 36, 37, 38, 41, 42, 45, 47 y 49. La guitarra admite de 28 a 88 y el bajo de 16 a 72. Las grabaciones y el audio importado sustituyen la parte seleccionada y conservan su velocidad original.</p>
+<p>Para cantar, elige Voz y usa auriculares. La grabación empieza tras cuatro pulsos. Pulsa «Terminar toma» o la barra espaciadora para detenerla. Ajusta el inicio en milisegundos para corregir el retardo. «Tomas» conserva hasta seis versiones anteriores por pista. El metrónomo no se exporta.</p>
+<p>«Guardar proyecto» descarga la sesión con las tomas anteriores. Usa «Abrir» para recuperarla. El navegador guarda automáticamente una sesión. «Exportar WAV» mezcla las pistas audibles. «Pista WAV» descarga una pista sin los ajustes del mezclador.</p>`:`<p>Play with Space. Click a waveform or a section name to seek. M mutes a track and S isolates it. Turn on Click for a metronome during playback.</p>
 <p>Select an instrument name to change the sound. Edit notes opens one bar at a time. Import one MIDI instrument per file. MIDI follows the project tempo. For drums use GM 36, 37, 38, 41, 42, 45, 47 and 49. Guitar range 28–88, bass 16–72. Audio imports and recordings play as recorded and replace the selected part. They are not converted into MIDI.</p>
 <p>Choose Vocals and wear headphones. Record starts from the playhead with four count-in clicks. Press Finish take or Space to stop. Use Start ms to correct latency. Earlier versions appear under Takes, up to six per track. The click is excluded from exports.</p>
 <p>Save project downloads a portable session for this studio. Open restores it. Local autosave holds one session in this browser. Export WAV renders audible tracks with your mix settings. Stem gives the individual source before the fader. Voice choices are sampled approximations, not brand recordings.</p>`)
@@ -380,3 +398,4 @@ function openLyrics(){
   if(location.hash==='#lyrics'&&song&&!document.querySelector('.lyrics.full'))$('expand').click()
 }
 window.addEventListener('hashchange',openLyrics)
+$('close').onclick=()=>$('dialog').close()

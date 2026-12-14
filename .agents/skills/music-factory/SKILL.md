@@ -1,6 +1,6 @@
 ---
 name: music-factory
-description: Set up Music Factory in this checkout, compose or revise instrumental arrangements, create editable .musicfactory sessions and render stereo WAV previews using the local instrument engine. Use when a user asks to make music with Music Factory or troubleshoot its setup.
+description: Set up Music Factory in this checkout, compose or revise instrumental arrangements, create editable .musicfactory sessions and render stereo WAV previews using the local instrument engine. También para componer música, crear canciones y exportar mezclas en español. Use when a user asks to make music with Music Factory or troubleshoot its setup.
 ---
 
 Work from the Music Factory repository root containing launch.py. Use the local CLI directly. No MCP registration is necessary.
@@ -18,3 +18,7 @@ Supply an integer bpm from 50 through 220 and one or more arrays named guitar, b
 For longer pieces generate events programmatically in a temporary script outside tracked source. Shape phrasing, dynamics and transitions around the requested style. For revisions use only the selected project's MIDI notes and tempo. Preserve the original. This CLI creates a fresh arrangement and cannot carry over recorded audio, lyrics or mix edits. Use the browser studio for those.
 
 Check the returned files, report any fallback sounds and link the results. Open a session with Studio's Open button. Do not replace browser autosave or start microphone capture without the user's direction.
+
+## Language
+
+Respond in the user’s language. For Spanish requests use LEEME.md, Spanish studio labels and natural musical terminology. Interpret compases as bars, pulsos as beats and Do Re Mi Fa Sol La Si as C D E F G A B. Keep CLI flags, JSON keys, paths, lyrics and project titles unchanged. The language selector in the studio header switches between Español and English.

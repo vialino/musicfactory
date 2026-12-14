@@ -102,7 +102,7 @@ async function recordTake(t){
     live=schedule(ctx,at,offset,true)
     if(live.nodes.has(t))live.nodes.get(t).amp.gain.value=0
     for(let i=0;i<4;i++)tick(ctx,first+i*sec,!i,live.sources)
-    $('play').textContent='■';$('record').textContent='■ Finish take';$('record').classList.add('live')
+    $('play').textContent='■';$('record').textContent=tr('■ Finish take');$('record').classList.add('live')
     document.body.classList.add('recording')
   }catch(e){stream.getTracks().forEach(x=>x.stop());rec=null;throw e}
 }
@@ -119,6 +119,6 @@ async function finishRecording(){
     if(frame+a.length<=cut)continue
     data.set(a.subarray(Math.max(0,cut-frame)),Math.max(0,frame-cut))
   }
-  await audioTake(t,wav([data],ctx.sampleRate),'Mic take',start)
+  await audioTake(t,wav([data],ctx.sampleRate),language==='es'?'Toma de voz':'Mic take',start)
   notice('Take captured. Adjust the timing in milliseconds if needed.')
 }

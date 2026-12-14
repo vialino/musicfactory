@@ -40,6 +40,8 @@ class Studio(unittest.TestCase):
                     response.read()
                     client.close()
                 check(200)
+                check(200,"/i18n.js")
+                check(200,"/credits-es")
                 check(403,Host='evil.example')
                 check(403,Origin='https://evil.example')
                 for path in ('/.git/config','/../server.py','/.cache/','/generated/','/status'):

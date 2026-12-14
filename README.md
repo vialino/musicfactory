@@ -1,14 +1,16 @@
 # Music Factory
 
+[Español · Instalación y uso](LEEME.md)
+
 Make a track in a local browser studio. Edit MIDI on a grid, vary a performance, record vocals, mix five tracks and export stems or a stereo WAV. The studio opens empty on first use. No account, AI subscription, API key or separate audio service is required.
 
 ## Windows quick install
 
-[Download Install-Music-Factory.cmd](https://github.com/vialino/musicfactory/releases/download/v1.0.0/Install-Music-Factory.cmd) and double-click it. Review any prompts from Windows. This is an unsigned Windows script. [Inspect the source](Install-Music-Factory.cmd) before running it.
+[Download Install-Music-Factory.cmd](https://github.com/vialino/musicfactory/releases/download/v1.1.0/Install-Music-Factory.cmd) and double-click it. Review any prompts from Windows. This is an unsigned Windows script. [Inspect the source](Install-Music-Factory.cmd) before running it.
 
-The installer verifies the versioned app ZIP, installs in `%LOCALAPPDATA%\MusicFactory\1.0.0`, sets up a private Python environment, downloads the instrument libraries, and runs tests. It can install Python 3.12 for the current user via WinGet if needed. Internet access is required for setup. No Git or MCP configuration is required.
+The installer verifies the versioned app ZIP, installs in `%LOCALAPPDATA%\MusicFactory\1.1.0`, sets up a private Python environment, downloads the instrument libraries, and runs tests. It can install Python 3.12 for the current user via WinGet if needed. Internet access is required for setup. No Git or MCP configuration is required.
 
-The studio opens in your browser. Keep its terminal open while working. If the Codex command is available, setup also requests that Codex open the installed folder. Otherwise open that folder manually in Codex to use the skill. Sign-in and workspace trust prompts may appear. Later, use **Music Factory 1.0.0** in the Start menu.
+The studio opens in your browser. Keep its terminal open while working. If the Codex command is available, setup also requests that Codex open the installed folder. Otherwise open that folder manually in Codex to use the skill. Sign-in and workspace trust prompts may appear. Later, use **Music Factory 1.1.0** in the Start menu.
 
 ## Use the Music Factory skill in Codex
 

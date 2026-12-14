@@ -27,4 +27,5 @@ if exist "%bundled%" (
 )
 echo Install 64-bit Python 3.12 with the Python launcher, then run Start.cmd again.
 echo Codex can help with setup. See README.md.
+echo Instala Python 3.12 de 64 bits con el lanzador de Python y vuelve a abrir Start.cmd. Consulta LEEME.md.
 exit /b 1
