@@ -1,0 +1,43 @@
+# Music Factory
+
+Make a track in a local browser studio. Edit MIDI on a grid, vary a performance, record vocals, mix five tracks and export stems or a stereo WAV. The studio opens empty on first use. No account, AI subscription, API key or separate audio service is required.
+
+## Start
+
+1. Install 64-bit [Python 3.11](https://www.python.org/downloads/) with pip and venv. On Windows include the Python launcher.
+2. [Download the ZIP](https://github.com/vialino/musicfactory/archive/refs/heads/main.zip) and extract it to a private, writable folder. Alternatively clone this repository.
+3. On Windows double-click **Start.cmd**. On macOS or Linux run `python3.11 launch.py` from the extracted directory. Keep the terminal open. First launch downloads pinned Python wheels and public sound libraries. Use `python3.11 launch.py --basic` (Windows `py -3.11 launch.py --basic`) to skip sample downloads.
+4. Open [the studio](http://127.0.0.1:18764/) in Chrome or Edge if it doesn't open automatically. Click a track and choose **Edit notes** or **Import**. Press Space to play. Use headphones for recording. Stop the server with Ctrl+C.
+
+After installation, playback and rendering work offline. To retry a failed sample download, restart the launcher. For a different computer, use a fresh download. Virtual environments are machine specific.
+
+**Save project** includes recordings and earlier takes. Autosave holds one session in this browser profile. Save before opening another project or clearing site data. Use **Export WAV** to share only the audible mix. Projects are limited to five minutes, 4096 notes per instrument and 128 MiB per imported project. Large sessions with take history can exceed this import limit.
+
+## Sounds
+
+The installer verifies SHA-256 hashes for Big Rusty Drums, Black and Blue Basses, jRhodes3d and three cabinet responses. See [credits and sources](CREDITS.md). The studio uses a simple synthesizer for missing libraries.
+
+For the full guitar presets, download [Standard Guitar](https://unreal-instruments.wixsite.com/unreal-instruments/standard-guitar) directly under its terms. The supported 2019 archive has SHA-256 `0777b8cbbfe2fe79e843fa6c2c24ab300c2d5a538d46f4d970f057979f87fee0`. Verify with Get-FileHash or sha256sum. Extract the original folder into .cache so that .cache/UI_Standard_Guitar/Samples/Sus_Down exists. Restart the studio. Keep samples private.
+
+## Optional local MCP
+
+The standalone Python standard-library server uses stdio. Register it separately on each computer in a local MCP client such as [Codex](https://developers.openai.com/codex/mcp/). For example, after launch, run this from the extracted directory in PowerShell.
+
+~~~powershell
+codex mcp add music-factory -- (Resolve-Path .venv/Scripts/python.exe).Path -I (Resolve-Path factory_mcp.py).Path
+codex mcp list
+~~~
+
+On macOS or Linux use the following command.
+
+~~~sh
+codex mcp add music-factory -- "$PWD/.venv/bin/python" -I "$PWD/factory_mcp.py"
+~~~
+
+Alternatively set the client command to the absolute Python executable path and arguments to `["-I", "/absolute/path/to/factory_mcp.py"]`. Restart the client. Keep tool approval enabled.
+
+Ask the client to use **instruments**, then **create_project** to write a four-bar groove at 110 BPM with keys, drums and bass. Choose **Open** in the studio and select the returned file from generated/. Each call produces a fresh project. Move files elsewhere before the folder reaches 100 entries. The tools cannot open sessions, read recordings, operate the microphone or publish music. This local server has no hosted ChatGPT endpoint. The AI client may send your prompt and tool data to its provider.
+
+## Checks
+
+Run `.venv/Scripts/python.exe -m unittest -v` on Windows or `.venv/bin/python -m unittest -v` elsewhere. See the [threat model](SECURITY.md) before importing files or connecting an agent.

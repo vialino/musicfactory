@@ -1,0 +1,802 @@
+{
+  "1x12_open.wav": [
+    "https://raw.githubusercontent.com/averagenative/0xFX/5b248779c96dce6e64d0ed29cfa598014dc4d3c4/resources/ir/bundled/1x12_open.wav",
+    5988,
+    "2951147ad155e0f203db8d80b5ecd1053151292ee4b283be7281a3fa16f5a105"
+  ],
+  "2x12_closed.wav": [
+    "https://raw.githubusercontent.com/averagenative/0xFX/5b248779c96dce6e64d0ed29cfa598014dc4d3c4/resources/ir/bundled/2x12_closed.wav",
+    7060,
+    "482448bb74da7afb9faed0a070f96aa5c117014d3df653da7076a633c30e19ed"
+  ],
+  "4x12_straight.wav": [
+    "https://raw.githubusercontent.com/averagenative/0xFX/5b248779c96dce6e64d0ed29cfa598014dc4d3c4/resources/ir/bundled/4x12_straight.wav",
+    6700,
+    "d1582603d5a70886dca61b4fb7dfe8d706fc4fd3341aef854c8c3f24a8ec422e"
+  ],
+  "a830ef7d9e47cdc7e78dc5928828b7624a69767d6e0dcd9c3b7d3863cd9a3fb9.tar.gz": [
+    "https://codeload.github.com/sfzinstruments/jlearman.jRhodes3d/tar.gz/4508215a0ec6613a2af19d6f4dc7b329e0e7bba0",
+    94538095,
+    "a830ef7d9e47cdc7e78dc5928828b7624a69767d6e0dcd9c3b7d3863cd9a3fb9"
+  ],
+  "studio/bass-24-0.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/babyblue/reg/babyblue_c2_ff_rr1.wav",
+    661580,
+    "2820682374820f0ba3a37ef5e8347d90ef5428f1faa958f73bb1a5cd1c01696f"
+  ],
+  "studio/bass-24-1.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/babyblue/reg/babyblue_c2_ff_rr2.wav",
+    661580,
+    "1300032a33387c8fb3eb9b6addb974831e12ebb7648bcff54141f696cbc4b2cd"
+  ],
+  "studio/bass-24-2.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/babyblue/reg/babyblue_c2_ff_rr3.wav",
+    661580,
+    "9211206ffed81fdc2b5cee954359db5ed8d4149d4c78278330f93e937d24f680"
+  ],
+  "studio/bass-24-3.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/babyblue/reg/babyblue_c2_ff_rr4.wav",
+    661580,
+    "fc8b845e91432710d420cd39082a812a7b7e53246f0679f99ad5f35c0cb52757"
+  ],
+  "studio/bass-26-0.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/babyblue/reg/babyblue_d2_ff_rr1.wav",
+    661580,
+    "ce6ffe48073fcf0b4b7d2cc05739c8374f8cdc1101e623d7d4c23a87cacbb376"
+  ],
+  "studio/bass-26-1.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/babyblue/reg/babyblue_d2_ff_rr2.wav",
+    661580,
+    "2df959a27475ec3b928fc3e41ba339330de5a9eddc002cb475cda0870251c61a"
+  ],
+  "studio/bass-26-2.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/babyblue/reg/babyblue_d2_ff_rr3.wav",
+    661580,
+    "1eaafd3cdcd99a7a534ef6e96159031d2c1c259c761f9ff7fe2174f0424602fa"
+  ],
+  "studio/bass-26-3.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/babyblue/reg/babyblue_d2_ff_rr4.wav",
+    661580,
+    "136e648e938fc07e9c8bc73cee22d66970e18898a7552d810a3b5df23fa3751a"
+  ],
+  "studio/bass-28-0.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/babyblue/reg/babyblue_e2_ff_rr1.wav",
+    661580,
+    "6c324a966ae9060858ae427ff830f6ccedc885d3e99ec1cfb0d86378fe4db892"
+  ],
+  "studio/bass-28-1.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/babyblue/reg/babyblue_e2_ff_rr2.wav",
+    661580,
+    "002c9cae6e681fb756a85350957d7a4bcd648a15ddf374eace7591c355852e9d"
+  ],
+  "studio/bass-28-2.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/babyblue/reg/babyblue_e2_ff_rr3.wav",
+    661580,
+    "5dcaa41e1072d186d51bca5ed773bfea2d316b6caddbf3423b945be6ad7aeb7e"
+  ],
+  "studio/bass-28-3.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/babyblue/reg/babyblue_e2_ff_rr4.wav",
+    661580,
+    "b72515e4732a3f5569a24bbe7d8f55cc69d530ae7e9938e1f35450d398722d03"
+  ],
+  "studio/bass-31-0.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/babyblue/reg/babyblue_g2_ff_rr1.wav",
+    661580,
+    "5091a1d28e040b1048430f33db23d035de02abb3eba4e7b0dfb96f275c51c379"
+  ],
+  "studio/bass-31-1.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/babyblue/reg/babyblue_g2_ff_rr2.wav",
+    661580,
+    "06ec54b576c5c381e237896da0b7882e4a71419bc543e55da93fa01e0fafc851"
+  ],
+  "studio/bass-31-2.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/babyblue/reg/babyblue_g2_ff_rr3.wav",
+    661580,
+    "291d70264bc0888f0ae65a6321f018c6a7ec66bae8f1bd21fffd813d755f190b"
+  ],
+  "studio/bass-31-3.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/babyblue/reg/babyblue_g2_ff_rr4.wav",
+    661580,
+    "3bd96abc33162bd2e13423fc2503259760e672794da916ba31c5377f5caf10ec"
+  ],
+  "studio/bass-33-0.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/babyblue/reg/babyblue_a2_ff_rr1.wav",
+    661580,
+    "33229e4c4ef2980861c71a409d6be97fb307587e55e9b219c1e26954a9e62d81"
+  ],
+  "studio/bass-33-1.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/babyblue/reg/babyblue_a2_ff_rr2.wav",
+    661580,
+    "065c0e8ad2757cd49e4d4468ed9c334b105ea2db7abc608ee5101ff1213eb00c"
+  ],
+  "studio/bass-33-2.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/babyblue/reg/babyblue_a2_ff_rr3.wav",
+    661580,
+    "6e9ca2db88f1fd9cae8b059b244ca426da03c3a1d5e12615acb71243b7250305"
+  ],
+  "studio/bass-33-3.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/babyblue/reg/babyblue_a2_ff_rr4.wav",
+    661580,
+    "00ebde41d7e05e8ad4bf872dfdd2aa7a9b219fde9a693d9389cfc22dc4df51cb"
+  ],
+  "studio/bass-35-0.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/babyblue/reg/babyblue_b2_ff_rr1.wav",
+    661580,
+    "975221c12e47abc94b912ecf9f297b54854000680dea7927b2e00850f209ab8f"
+  ],
+  "studio/bass-35-1.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/babyblue/reg/babyblue_b2_ff_rr2.wav",
+    661580,
+    "541a393d77757ee904472241122b98efe24eda4c433358f5298d9d2692ac5aea"
+  ],
+  "studio/bass-35-2.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/babyblue/reg/babyblue_b2_ff_rr3.wav",
+    661580,
+    "444df80de784a90ae405bb6a6478cbdd92cc85483a23c1dd2bee3e411d2e6894"
+  ],
+  "studio/bass-35-3.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/babyblue/reg/babyblue_b2_ff_rr4.wav",
+    661580,
+    "659d4dcb9db3348259f3d1df26e23edd9bd1f5d76c009f5b56e8a0fa2723f7ce"
+  ],
+  "studio/bass-38-0.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/babyblue/reg/babyblue_d3_ff_rr1.wav",
+    661580,
+    "606c7a5b7ca8d75b3613d631b5b3f5d782b7fbd26bc2ed394d094e486ecfaded"
+  ],
+  "studio/bass-38-1.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/babyblue/reg/babyblue_d3_ff_rr2.wav",
+    661580,
+    "8ac3a2d9ae5dc04a738d5df3de91cf5b55dc39c32f9b806fb248e14a32472dd5"
+  ],
+  "studio/bass-38-2.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/babyblue/reg/babyblue_d3_ff_rr3.wav",
+    661580,
+    "ae7393862b3e0b798251d0b201cc84a9215e720737f2f92f2504f56d2f051568"
+  ],
+  "studio/bass-38-3.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/babyblue/reg/babyblue_d3_ff_rr4.wav",
+    661580,
+    "9bb52abaab66cd01f3a06989724c0c4d427d0ea109404a597b7f1a4fc0c8afe3"
+  ],
+  "studio/dark-23-mf-1.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_b1_mf_rr1.wav",
+    661580,
+    "35d2ee0ed0197d2c9f96d54b59bded11e69946bef5ac45b00957cb1d4248e73f"
+  ],
+  "studio/dark-23-mf-2.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_b1_mf_rr2.wav",
+    661580,
+    "88a7f58325bc41cb43b985f2833d6efd39b11b3f260abe7b6a0eefbcee6b9e63"
+  ],
+  "studio/dark-23-mp-1.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_b1_mp_rr1.wav",
+    661580,
+    "8ded98cd5cfd96692cf0851d6c4642c9ce4727ff016399963c7248673f85d454"
+  ],
+  "studio/dark-23-mp-2.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_b1_mp_rr2.wav",
+    661580,
+    "24e425115d5c5f5412305732003a14807e71e3fea6ba831ab06a2b4a1fe3e92b"
+  ],
+  "studio/dark-24-mf-1.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_c2_mf_rr1.wav",
+    661580,
+    "06ac2c2475bb9da41da74667282a4f332002f4b344e226ed5e360686bb5d5f93"
+  ],
+  "studio/dark-24-mf-2.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_c2_mf_rr2.wav",
+    661580,
+    "98974cf6945d6609eaf75431cf54a564cc82ee11dbd698d07663c8fb3d8b0e9b"
+  ],
+  "studio/dark-24-mp-1.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_c2_mp_rr1.wav",
+    661580,
+    "e40b98c8d5c3cd3a74dec203a3e0c57216667870d1341d32fc117bef4208a4d4"
+  ],
+  "studio/dark-24-mp-2.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_c2_mp_rr2.wav",
+    661580,
+    "87377b5212fb60d53697672bd966a08559768a8db2beb18539bafc7591abcc75"
+  ],
+  "studio/dark-25-mf-1.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_db2_mf_rr1.wav",
+    661580,
+    "ff30f1157d225b3e564ef672062fa6dc87ee44e1ac6280c513c4bcf5851b2301"
+  ],
+  "studio/dark-25-mf-2.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_db2_mf_rr2.wav",
+    661580,
+    "d9db3915f3df668c9b68b96a642e73e514b94b68bd0c143547aa747658443fb0"
+  ],
+  "studio/dark-25-mp-1.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_db2_mp_rr1.wav",
+    661580,
+    "05f51dae7a1aec7f00e41c0fd5f0e1d3d2f38a8869c1abdb132442c35b362eef"
+  ],
+  "studio/dark-25-mp-2.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_db2_mp_rr2.wav",
+    661580,
+    "8ec915fdeb3906cb6481c96c2cfe234276ce02d13c7115ebf222ddb8ffd594ff"
+  ],
+  "studio/dark-26-mf-1.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_d2_mf_rr1.wav",
+    661580,
+    "7c473af7a61078a529ef1d0c68023d18c17c0aefc4c10f469f08557753e2054a"
+  ],
+  "studio/dark-26-mf-2.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_d2_mf_rr2.wav",
+    661580,
+    "45e04e3cf684052db308b2521de1268215df03abce595e98126608d22d87b9dd"
+  ],
+  "studio/dark-26-mp-1.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_d2_mp_rr1.wav",
+    661580,
+    "07cd09a537cdb924fdec4ff3868ecc1ea72929e987433099f9c60c85b8259a00"
+  ],
+  "studio/dark-26-mp-2.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_d2_mp_rr2.wav",
+    661580,
+    "d35752825424dc09403e635c2bb2bd414c6ed9da76a5a3cb26501debbb6e1525"
+  ],
+  "studio/dark-27-mf-1.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_eb2_mf_rr1.wav",
+    661580,
+    "5c954451d548cea7a9cb8e46816c7488fbfddb19c54c568639cfc7260c4a62de"
+  ],
+  "studio/dark-27-mf-2.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_eb2_mf_rr2.wav",
+    661580,
+    "14de08a75dc768c0053e12a48f2a6a5da270f85dc9d8f5077be5b2abe5bb8214"
+  ],
+  "studio/dark-27-mp-1.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_eb2_mp_rr1.wav",
+    661580,
+    "77d902f12260b4019079d1afd3cee303eda7934c0f98afa23d0411f01c179767"
+  ],
+  "studio/dark-27-mp-2.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_eb2_mp_rr2.wav",
+    661580,
+    "28d08e7dcd8b4d96aa2e7fcf565280ddaeec3ca937aa7987b34057c22e978a0b"
+  ],
+  "studio/dark-28-mf-1.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_e2_mf_rr1.wav",
+    661580,
+    "1bf43757891f6eb68aa11b6d3e38f01712bd534af1b06a34c87fc314958ebc0f"
+  ],
+  "studio/dark-28-mf-2.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_e2_mf_rr2.wav",
+    661580,
+    "1656cf370580c1a998d808b688f406f9fe84e7a69200346804c6205b4ce7cc7f"
+  ],
+  "studio/dark-28-mp-1.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_e2_mp_rr1.wav",
+    661580,
+    "b7d1b2133951584447e38671c3a65d03534d2e3c3b09dc91cadc75398038f556"
+  ],
+  "studio/dark-28-mp-2.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_e2_mp_rr2.wav",
+    661580,
+    "09bacb73e329b3fd604b79f03699f6ba02fbac284d708037411d1c38896ea0bb"
+  ],
+  "studio/dark-29-mf-1.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_f2_mf_rr1.wav",
+    661580,
+    "1aea2314169ae93eba5397a50f52ccdb0f14cd6032e829996a8065d2256a855f"
+  ],
+  "studio/dark-29-mf-2.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_f2_mf_rr2.wav",
+    661580,
+    "3823b575b16af469f4ba5d4ddb53b0096c39457406d04389c2b8b0f9c2a06c08"
+  ],
+  "studio/dark-29-mp-1.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_f2_mp_rr1.wav",
+    661580,
+    "ed0ccae14a1065bb0c9929e1407cb337c1413a10277f65247062dbcd462c2edc"
+  ],
+  "studio/dark-29-mp-2.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_f2_mp_rr2.wav",
+    661580,
+    "2260a9fb192289c23401119a293d8ae671ac49a6cb67ad44c5ed6c99342f0ed1"
+  ],
+  "studio/dark-30-mf-1.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_gb2_mf_rr1.wav",
+    661580,
+    "7dd167250c4bcb53fd21dc030569ebcd1de9a722b0e3c04b1a359aed72deed60"
+  ],
+  "studio/dark-30-mf-2.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_gb2_mf_rr2.wav",
+    661580,
+    "a50659a9dcbcfdc7a4f369b48e5d724fc92c5332c1641d647ffcda5a944b0190"
+  ],
+  "studio/dark-30-mp-1.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_gb2_mp_rr1.wav",
+    661580,
+    "aa1c9fd1982b690a5a96c4bba105da9d9d8f5af3d449f242b23e25c9dde12e5c"
+  ],
+  "studio/dark-30-mp-2.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_gb2_mp_rr2.wav",
+    661580,
+    "3cd9c100cca8bd30dcff25693af1bffa89f5c5c2129c3bd44861169d95363971"
+  ],
+  "studio/dark-31-mf-1.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_g2_mf_rr1.wav",
+    661580,
+    "0f73a2f48a9b4130ee0e161af1f1f49f3abf116a03f11f4049849a32fad64b71"
+  ],
+  "studio/dark-31-mf-2.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_g2_mf_rr2.wav",
+    661580,
+    "a7db56eb7e957ec6121ff32bedb9541e0e80ff5b4beb29f2acd084b6c20327fb"
+  ],
+  "studio/dark-31-mp-1.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_g2_mp_rr1.wav",
+    661580,
+    "385d67c14b1b1dc48d03472b94c94c0e07115338f137284566bce9272e5dac12"
+  ],
+  "studio/dark-31-mp-2.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_g2_mp_rr2.wav",
+    661580,
+    "a4aff27ef4fc9388423f1f3c495d97b276ee8d0c8c16a30272495721c4f7e279"
+  ],
+  "studio/dark-32-mf-1.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_ab2_mf_rr1.wav",
+    661580,
+    "78455b075c8d2b6d2f6550f82ad8bfd30297903c63ef16be97619f94de341b58"
+  ],
+  "studio/dark-32-mf-2.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_ab2_mf_rr2.wav",
+    661580,
+    "17311cd94abd66274832d702d7d2a61660bcfcbff562c8997f4c2e1f2403d8e3"
+  ],
+  "studio/dark-32-mp-1.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_ab2_mp_rr1.wav",
+    661580,
+    "1b5fa2409b702210cfed90487ffea7ec7190b2f14f2d89962b9243a51be842ed"
+  ],
+  "studio/dark-32-mp-2.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_ab2_mp_rr2.wav",
+    661580,
+    "04acfd6cfd985ed43a8ee7d62602281156c8a2a6bd54716877f152470d237902"
+  ],
+  "studio/dark-33-mf-1.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_a2_mf_rr1.wav",
+    661580,
+    "6e19252339d62894add7e3881ce0952588d4b8d7ba3927e6371caf08ae15f56f"
+  ],
+  "studio/dark-33-mf-2.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_a2_mf_rr2.wav",
+    661580,
+    "b661dd37f6abc4abb1ad69fb34b69175e1d4a1899ed3c2575f57e5572ccd753e"
+  ],
+  "studio/dark-33-mp-1.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_a2_mp_rr1.wav",
+    661580,
+    "1ddbf78fdb97f5f4ccac42618000561ecf9313505e9e35876c0ba00d2a038493"
+  ],
+  "studio/dark-33-mp-2.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_a2_mp_rr2.wav",
+    661580,
+    "0f7aa95e5fc03db6478373ccc79c7ff9083cb4cb922baf0471bf0b01ebf4d9ef"
+  ],
+  "studio/dark-34-mf-1.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_bb2_mf_rr1.wav",
+    661580,
+    "91523a4dbb723e008d3d129c07a5c97a58d428bb998e9d4530ffdb2688f701d1"
+  ],
+  "studio/dark-34-mf-2.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_bb2_mf_rr2.wav",
+    661580,
+    "cb57835797877a9d583f684d697a185aca171655410e7f73b664171a98d60ca1"
+  ],
+  "studio/dark-34-mp-1.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_bb2_mp_rr1.wav",
+    661580,
+    "0d6831d382432016ce79dfe0bb99a8eadb8bdc894e9c513f67aff93c6f12d697"
+  ],
+  "studio/dark-34-mp-2.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_bb2_mp_rr2.wav",
+    661580,
+    "6d8e4ff21451ee9f13aca98e7a7479a7499a53de8de082051e17b70a3d603773"
+  ],
+  "studio/dark-35-mf-1.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_b2_mf_rr1.wav",
+    661580,
+    "084b48616b7c27c739c1ac47b94cbfb640bec0eae5e46fed8deb2baa2b5ec213"
+  ],
+  "studio/dark-35-mf-2.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_b2_mf_rr2.wav",
+    661580,
+    "c9f37c27339e4f1fd3428a08e452abefe235f9116575e156a03b481bd4b90d41"
+  ],
+  "studio/dark-35-mp-1.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_b2_mp_rr1.wav",
+    661580,
+    "15d0d68bd41df29a7f62066a6abca48082388cddb4f9f392c620d94b91995937"
+  ],
+  "studio/dark-35-mp-2.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_b2_mp_rr2.wav",
+    661580,
+    "00f8aa98f03d918945da0904bf2dd7b9bc15b2a9c35407123181b1022923d42e"
+  ],
+  "studio/dark-36-mf-1.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_c3_mf_rr1.wav",
+    661580,
+    "ab23f262cef3bbf1f889a06501d85362d263199ca9a7299d4129f861d307507d"
+  ],
+  "studio/dark-36-mf-2.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_c3_mf_rr2.wav",
+    661580,
+    "cb1624cd8b7528ef127504ccc295565802d4aa7b702f24a83494bd4d7d5c8e78"
+  ],
+  "studio/dark-36-mp-1.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_c3_mp_rr1.wav",
+    661580,
+    "6701ca26400a020976b79ff2fe64cc306a003dbf1b2b09584b45402281929d3a"
+  ],
+  "studio/dark-36-mp-2.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_c3_mp_rr2.wav",
+    661580,
+    "0314a56aa07aaafe94f09a386633a5ebe5a3788e26a944b766995485025b5ce9"
+  ],
+  "studio/dark-37-mf-1.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_db3_mf_rr1.wav",
+    661580,
+    "ce41911b3659551b5501d5d67fc863726c321fe255ffe1a6391751da6be833a4"
+  ],
+  "studio/dark-37-mf-2.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_db3_mf_rr2.wav",
+    661580,
+    "338114887914419bb2417f4b93313a97aea94dc2cb139b86937fc3abbbd444fb"
+  ],
+  "studio/dark-37-mp-1.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_db3_mp_rr1.wav",
+    661580,
+    "00ee2d1551ac8ff64f5234939f984399e33e810290865b65e3e3541e203f5d06"
+  ],
+  "studio/dark-37-mp-2.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_db3_mp_rr2.wav",
+    661580,
+    "88ccd62cd2353c3de560d9113b45303573eb994d0f97a449222d5e2d4e81cac4"
+  ],
+  "studio/dark-38-mf-1.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_d3_mf_rr1.wav",
+    661580,
+    "fa80713090e86abdcecb854cc6013c5582cdce9608811417decc901d713d40bc"
+  ],
+  "studio/dark-38-mf-2.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_d3_mf_rr2.wav",
+    661580,
+    "c39e78931738301bf31d202561b1840ce280d1a7aa79f7d8fabeb4cc954f50d0"
+  ],
+  "studio/dark-38-mp-1.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_d3_mp_rr1.wav",
+    661580,
+    "096f56439f2c0310b6977efa5a65f7e5cb3d45d2362a9d45e5a122e31c83d141"
+  ],
+  "studio/dark-38-mp-2.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_d3_mp_rr2.wav",
+    661580,
+    "6d15401361ec3d1001607fb85b893e89f7e679b43371484983b62f06a4da94d4"
+  ],
+  "studio/dark-39-mf-1.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_eb3_mf_rr1.wav",
+    661580,
+    "ab505138d82c17a39a27f3fdca58f3ec9e4985456a56c9065d2c1f58971c0eef"
+  ],
+  "studio/dark-39-mf-2.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_eb3_mf_rr2.wav",
+    661580,
+    "06616d6a32d99b4fedd759c66837a4abb5ba1cae91b5f89a25677fe993224e05"
+  ],
+  "studio/dark-39-mp-1.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_eb3_mp_rr1.wav",
+    661580,
+    "e833bc325850592032b6101d0245a45057992b416abc2f10ac1c6371c4c23275"
+  ],
+  "studio/dark-39-mp-2.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_eb3_mp_rr2.wav",
+    661580,
+    "a941657536fef336faabbb5bc1a735326d74cc4b19e10b123dea9a761b480530"
+  ],
+  "studio/dark-40-mf-1.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_e3_mf_rr1.wav",
+    661580,
+    "89da37087d0d2e42a6ed04e77f766442c19fdf84e681e0863bb240eaa36b06a8"
+  ],
+  "studio/dark-40-mf-2.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_e3_mf_rr2.wav",
+    661580,
+    "4c2aad9b2958c576e746ac700eb262a96fed95f45c09ffded79e14f189a5e6ef"
+  ],
+  "studio/dark-40-mp-1.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_e3_mp_rr1.wav",
+    661580,
+    "91edf6bfdc730afbc86f8dc9764039182fa9e4061ee702d01e49d1bfa9a7e060"
+  ],
+  "studio/dark-40-mp-2.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_e3_mp_rr2.wav",
+    661580,
+    "47c2c08921de798b37651eef119e9cdd4530326a44bf440a9eed9850945827d7"
+  ],
+  "studio/dark-41-mf-1.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_f3_mf_rr1.wav",
+    661580,
+    "943bf165bcc47f6c4bddba3573146c6e297fd135fd572bec7306abcbfdc271df"
+  ],
+  "studio/dark-41-mf-2.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_f3_mf_rr2.wav",
+    661580,
+    "cdf3b902caee68a3dc7686e1c7eb2862924dafeab28948c438ff6564963b51c8"
+  ],
+  "studio/dark-41-mp-1.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_f3_mp_rr1.wav",
+    661580,
+    "13a3503bef82cecb0fc0e39a93af0d14cc8be1da731e3703dc99245f95f8b562"
+  ],
+  "studio/dark-41-mp-2.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_f3_mp_rr2.wav",
+    661580,
+    "8fa0839ca10e7c55fde94eb7a5e573b8a08106d2ae04ba773f6fa3736db5139d"
+  ],
+  "studio/dark-42-mf-1.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_gb3_mf_rr1.wav",
+    661580,
+    "925b2bddcd3ff19f20b666fa4c7557d515f1010e6489ed4cb1fdb7bb98b80375"
+  ],
+  "studio/dark-42-mf-2.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_gb3_mf_rr2.wav",
+    661580,
+    "5ea90a8a151056958f7364c58a136754cc780378335de6b2b4b3b9bba474b4de"
+  ],
+  "studio/dark-42-mp-1.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_gb3_mp_rr1.wav",
+    661580,
+    "b9217c3154c7c60fde023b5b266b924df63ec093a3b23823ab377103080a109f"
+  ],
+  "studio/dark-42-mp-2.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_gb3_mp_rr2.wav",
+    661580,
+    "cf6ed1714ad3603a5a5e14a0bac57c33eb592a9907a9b6127785cc85a08c4c1c"
+  ],
+  "studio/dark-43-mf-1.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_g3_mf_rr1.wav",
+    661580,
+    "83f1778bcf15a4fa73b3460ce4fd039079e62aad134bd1ddc25dbd76691cb378"
+  ],
+  "studio/dark-43-mf-2.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_g3_mf_rr2.wav",
+    661580,
+    "855521454c455aac6bbc21d09ea5f81331f05bebf137ffd5af0b267cca30a771"
+  ],
+  "studio/dark-43-mp-1.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_g3_mp_rr1.wav",
+    661580,
+    "f2380679b43f0b393f6400fa1c77e67201e064a79d8e3e3c329b629f24b9f451"
+  ],
+  "studio/dark-43-mp-2.wav": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-blue-basses/6e7d674cdb41be7a54dbccb15472401ad01099b9/Samples/darkblack/reg/darkblack_g3_mp_rr2.wav",
+    661580,
+    "42c14eb669619e1fdf83771fa66193bbc2436730573dc95a352c411fdc04966d"
+  ],
+  "studio/drums-36-0.flac": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.big-rusty-drums/f07ce00df34a46b6b08375be56fe116cf15782bc/Samples/kick_24/kick/kick/k_vl10_rr1.flac",
+    39943,
+    "a43a2124efb24f21f62a79f2fa1eab99dbae800aae111e9da124830703b06720"
+  ],
+  "studio/drums-36-1.flac": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.big-rusty-drums/f07ce00df34a46b6b08375be56fe116cf15782bc/Samples/kick_24/kick/kick/k_vl10_rr2.flac",
+    40621,
+    "edb66f938549d86924ccc2506b8a987f5535b8ae3d77539160e71e5ad7d798c3"
+  ],
+  "studio/drums-36-2.flac": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.big-rusty-drums/f07ce00df34a46b6b08375be56fe116cf15782bc/Samples/kick_24/kick/kick/k_vl10_rr3.flac",
+    39746,
+    "60e33c9eeb8a6d5e6f0d5f13c82d0d61ebdd1849946199950d75e972db5d9682"
+  ],
+  "studio/drums-36-3.flac": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.big-rusty-drums/f07ce00df34a46b6b08375be56fe116cf15782bc/Samples/kick_24/kick/kick/k_vl10_rr4.flac",
+    39553,
+    "53864e340e73635f52775c7f3ce7405a67c68c4efa2da09c0f1ef54b1ca399d7"
+  ],
+  "studio/drums-38-0.flac": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.big-rusty-drums/f07ce00df34a46b6b08375be56fe116cf15782bc/Samples/snare_14/center/top/sn_center_vl10_rr1.flac",
+    46798,
+    "9b13c55f8804ec5d14a6a84c4f9fb47aaee2a83a546ae5b1914a8fdd858e05f5"
+  ],
+  "studio/drums-38-1.flac": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.big-rusty-drums/f07ce00df34a46b6b08375be56fe116cf15782bc/Samples/snare_14/center/top/sn_center_vl10_rr2.flac",
+    46940,
+    "23f971376ef0ddad37b42ac829be11e293aa89db5514873816da124f283f780a"
+  ],
+  "studio/drums-38-2.flac": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.big-rusty-drums/f07ce00df34a46b6b08375be56fe116cf15782bc/Samples/snare_14/center/top/sn_center_vl10_rr3.flac",
+    46879,
+    "b7c2af14aa3d546b131fcf8264cb3b86888b2dc61f3f4b91e874f09a1f7b8d79"
+  ],
+  "studio/drums-38-3.flac": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.big-rusty-drums/f07ce00df34a46b6b08375be56fe116cf15782bc/Samples/snare_14/center/top/sn_center_vl10_rr4.flac",
+    47063,
+    "7e8e360835047270c115bcb8c087e44f69d219af16868ca972518e4046c6b41d"
+  ],
+  "studio/drums-41-0.flac": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.big-rusty-drums/f07ce00df34a46b6b08375be56fe116cf15782bc/Samples/tom_18/center/cl/t18_vl8_rr1.flac",
+    51674,
+    "5ea672c055632d3aa3f7b9100477db64d95653960fd63985083b236b3e22ef18"
+  ],
+  "studio/drums-41-1.flac": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.big-rusty-drums/f07ce00df34a46b6b08375be56fe116cf15782bc/Samples/tom_18/center/cl/t18_vl8_rr2.flac",
+    51513,
+    "88211caa8377c292fb4a3899d26c22ae71f9eb889d4dd520b81e26edb30ceaaf"
+  ],
+  "studio/drums-41-2.flac": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.big-rusty-drums/f07ce00df34a46b6b08375be56fe116cf15782bc/Samples/tom_18/center/cl/t18_vl8_rr3.flac",
+    51663,
+    "8695044d6d7428f9eb2a028afe982cfa88cc3a49797c3d40be41c4fa73232418"
+  ],
+  "studio/drums-41-3.flac": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.big-rusty-drums/f07ce00df34a46b6b08375be56fe116cf15782bc/Samples/tom_18/center/cl/t18_vl8_rr4.flac",
+    51544,
+    "bc757d732b6477bae25a65817dba5236c38244e0f25798a3d7be003053a9df2d"
+  ],
+  "studio/drums-42-0.flac": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.big-rusty-drums/f07ce00df34a46b6b08375be56fe116cf15782bc/Samples/hihat_14/cl/oh/ht_cl_vl5_rr1.flac",
+    81414,
+    "7828b550006e5396b4656f4b156450cec6f87526fac28318312d6afd2b022398"
+  ],
+  "studio/drums-42-1.flac": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.big-rusty-drums/f07ce00df34a46b6b08375be56fe116cf15782bc/Samples/hihat_14/cl/oh/ht_cl_vl5_rr2.flac",
+    76845,
+    "3c2970ab898a09e1f2293259436e03d6d776a359c423da48db7589510ae9e0cc"
+  ],
+  "studio/drums-42-2.flac": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.big-rusty-drums/f07ce00df34a46b6b08375be56fe116cf15782bc/Samples/hihat_14/cl/oh/ht_cl_vl5_rr3.flac",
+    80457,
+    "53c35fdcf7aa5e3203f3ef3832df81c4bcb55750d32e4510a0fc40574d208f4c"
+  ],
+  "studio/drums-42-3.flac": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.big-rusty-drums/f07ce00df34a46b6b08375be56fe116cf15782bc/Samples/hihat_14/cl/oh/ht_cl_vl5_rr4.flac",
+    80246,
+    "2755d5df4c88716de9a808c593670e50d33e04c71f71bf8d39cbc65ac704f818"
+  ],
+  "studio/drums-45-0.flac": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.big-rusty-drums/f07ce00df34a46b6b08375be56fe116cf15782bc/Samples/tom_15/center/cl/t15_vl7_rr1.flac",
+    49892,
+    "abb1d7d04d4d1641eb0839ea908ee0bccfbdf77c62e0239bdc47ab21d83ad463"
+  ],
+  "studio/drums-45-1.flac": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.big-rusty-drums/f07ce00df34a46b6b08375be56fe116cf15782bc/Samples/tom_15/center/cl/t15_vl7_rr2.flac",
+    49306,
+    "339558c2d2c9ec8f688dc3e5b6aefcb58d83d1765d865b4f081d973a2ac4a7b9"
+  ],
+  "studio/drums-45-2.flac": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.big-rusty-drums/f07ce00df34a46b6b08375be56fe116cf15782bc/Samples/tom_15/center/cl/t15_vl7_rr3.flac",
+    50058,
+    "d73f0e34123722138ca5a6d3fe2b96fda197b276966e8350f839bb1962b2a4c7"
+  ],
+  "studio/drums-45-3.flac": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.big-rusty-drums/f07ce00df34a46b6b08375be56fe116cf15782bc/Samples/tom_15/center/cl/t15_vl7_rr4.flac",
+    49791,
+    "77cd57a1fb0e906c98b6a81802860db0c8bed9418a25d2d7d083f540cc7d7ef0"
+  ],
+  "studio/drums-47-0.flac": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.big-rusty-drums/f07ce00df34a46b6b08375be56fe116cf15782bc/Samples/tom_14/center/cl/t14_vl6_rr1.flac",
+    53850,
+    "eaf3adf05ee8a9d6bfc307608a59f13cd4991413bc18176517d6e9a00697d853"
+  ],
+  "studio/drums-47-1.flac": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.big-rusty-drums/f07ce00df34a46b6b08375be56fe116cf15782bc/Samples/tom_14/center/cl/t14_vl6_rr2.flac",
+    54861,
+    "8b2a8767bbb6a3390e921f652cbf5a0393f3bc47d9c9ff31c6b8d8f90b648fb2"
+  ],
+  "studio/drums-47-2.flac": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.big-rusty-drums/f07ce00df34a46b6b08375be56fe116cf15782bc/Samples/tom_14/center/cl/t14_vl6_rr3.flac",
+    54789,
+    "ab3f4dc5f1b812ee43750883b0ac169ae0373ccf7f5e4a66d81fa7bfeecb7230"
+  ],
+  "studio/drums-47-3.flac": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.big-rusty-drums/f07ce00df34a46b6b08375be56fe116cf15782bc/Samples/tom_14/center/cl/t14_vl6_rr4.flac",
+    56549,
+    "3b4470bff75c93ff3a1df5dc432732f6ef2fe83e10a838d832a107f42078a2c3"
+  ],
+  "studio/drums-49-0.flac": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.big-rusty-drums/f07ce00df34a46b6b08375be56fe116cf15782bc/Samples/crash_17/cr/oh/cr_vl5_rr1.flac",
+    707073,
+    "511907df68befff63a39df0693868ca8026f46bbd5d0c8e4d1b9cdfedea65504"
+  ],
+  "studio/drums-49-1.flac": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.big-rusty-drums/f07ce00df34a46b6b08375be56fe116cf15782bc/Samples/crash_17/cr/oh/cr_vl5_rr2.flac",
+    682038,
+    "cdf24a74429f440e349dad04cdba58067906e6230da28c4b9e4338e74ceb012e"
+  ],
+  "studio/drums-49-2.flac": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.big-rusty-drums/f07ce00df34a46b6b08375be56fe116cf15782bc/Samples/crash_17/cr/oh/cr_vl5_rr3.flac",
+    656910,
+    "8ff1f48e433e0a3355758adf73faae035aa9e573c7eb02d04599e34cc9e07280"
+  ],
+  "studio/drums-49-3.flac": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.big-rusty-drums/f07ce00df34a46b6b08375be56fe116cf15782bc/Samples/crash_17/cr/oh/cr_vl5_rr4.flac",
+    652150,
+    "7c2da4c74f5f8b7286fd58a3dfcb04b2617cf622cbcb4d6a1c45fc3be622ddc9"
+  ],
+  "studio/soft-36-0.flac": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.big-rusty-drums/f07ce00df34a46b6b08375be56fe116cf15782bc/Samples/kick_24/kick/kick/k_vl6_rr1.flac",
+    38793,
+    "0025799f5ec071c8452e3da95853a55c42937398d089e958362a61ebe613457f"
+  ],
+  "studio/soft-36-1.flac": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.big-rusty-drums/f07ce00df34a46b6b08375be56fe116cf15782bc/Samples/kick_24/kick/kick/k_vl6_rr2.flac",
+    38880,
+    "540a8b75433927df05c69bef27017f301aa6d515fec738544d17045809c94ba3"
+  ],
+  "studio/soft-36-2.flac": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.big-rusty-drums/f07ce00df34a46b6b08375be56fe116cf15782bc/Samples/kick_24/kick/kick/k_vl6_rr3.flac",
+    38864,
+    "1b82b1766beff7085ac6c1cc95bec489f3a4343006455ff8e2b3168453613988"
+  ],
+  "studio/soft-36-3.flac": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.big-rusty-drums/f07ce00df34a46b6b08375be56fe116cf15782bc/Samples/kick_24/kick/kick/k_vl6_rr4.flac",
+    38945,
+    "ca8a1e6f4d8a2b47c7e894c19c9a33b020ae0424d981773662bc12bb9429b0e7"
+  ],
+  "studio/soft-37-0.flac": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.big-rusty-drums/f07ce00df34a46b6b08375be56fe116cf15782bc/Samples/snare_14/sidestick/top/sn_ss_vl3_rr1.flac",
+    42503,
+    "c968109e92644a97445ebbefe179f76c87c892fe3c4581adca6240ccb26967d9"
+  ],
+  "studio/soft-37-1.flac": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.big-rusty-drums/f07ce00df34a46b6b08375be56fe116cf15782bc/Samples/snare_14/sidestick/top/sn_ss_vl3_rr2.flac",
+    42953,
+    "2b766aa51fd5cf7fac789527c0a0d2452bf2b8d99aaa2cda02c56c7b81868138"
+  ],
+  "studio/soft-37-2.flac": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.big-rusty-drums/f07ce00df34a46b6b08375be56fe116cf15782bc/Samples/snare_14/sidestick/top/sn_ss_vl3_rr3.flac",
+    43375,
+    "4de2ebbbd7ddadc201df18fc1e042e1634b1124cf97300625ca1b0c0e1db1264"
+  ],
+  "studio/soft-37-3.flac": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.big-rusty-drums/f07ce00df34a46b6b08375be56fe116cf15782bc/Samples/snare_14/sidestick/top/sn_ss_vl3_rr4.flac",
+    43071,
+    "b9c82cdb124a786b92e1f6a94eea3ddfbfc9badc66fdbd44a8a16e3cc19f1c48"
+  ],
+  "studio/soft-38-0.flac": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.big-rusty-drums/f07ce00df34a46b6b08375be56fe116cf15782bc/Samples/snare_14/brush/top/sn_b_vl6_rr1.flac",
+    34619,
+    "f219c0bf187f1074c97097a69357610b9cedaf377781ca789cab9d0e5849dd58"
+  ],
+  "studio/soft-38-1.flac": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.big-rusty-drums/f07ce00df34a46b6b08375be56fe116cf15782bc/Samples/snare_14/brush/top/sn_b_vl6_rr2.flac",
+    34573,
+    "8b5e06f41ad5215d697c2efa1d07036fb5b5efa2fc6fda4bb43d9e96a6dc9776"
+  ],
+  "studio/soft-38-2.flac": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.big-rusty-drums/f07ce00df34a46b6b08375be56fe116cf15782bc/Samples/snare_14/brush/top/sn_b_vl6_rr3.flac",
+    34049,
+    "704d28b8f2e46ab1bb234dee0f73ac632bd7b61d897ad23709eb678382cca1ce"
+  ],
+  "studio/soft-38-3.flac": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.big-rusty-drums/f07ce00df34a46b6b08375be56fe116cf15782bc/Samples/snare_14/brush/top/sn_b_vl6_rr4.flac",
+    34684,
+    "a8d602545325d0ae8b8b80fa90f038c65cd532fe0449b754430169882eb61f65"
+  ],
+  "studio/soft-42-0.flac": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.big-rusty-drums/f07ce00df34a46b6b08375be56fe116cf15782bc/Samples/hihat_14/cl/oh/ht_cl_vl3_rr1.flac",
+    74690,
+    "931bbbcd65423b4ffc5657df6c57f6a56e535bc344606f2db0c0d7cbe4c36082"
+  ],
+  "studio/soft-42-1.flac": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.big-rusty-drums/f07ce00df34a46b6b08375be56fe116cf15782bc/Samples/hihat_14/cl/oh/ht_cl_vl3_rr2.flac",
+    72238,
+    "555e02fb5215d786abcea3d2ea1552b13f06da14deb7107e85fb90c230479bb8"
+  ],
+  "studio/soft-42-2.flac": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.big-rusty-drums/f07ce00df34a46b6b08375be56fe116cf15782bc/Samples/hihat_14/cl/oh/ht_cl_vl3_rr3.flac",
+    73244,
+    "d85f35415e5bbb7b15c8be2290fac9cb09d64e49051a8532f00c60cd9925aae6"
+  ],
+  "studio/soft-42-3.flac": [
+    "https://raw.githubusercontent.com/sfzinstruments/karoryfer.big-rusty-drums/f07ce00df34a46b6b08375be56fe116cf15782bc/Samples/hihat_14/cl/oh/ht_cl_vl3_rr4.flac",
+    72640,
+    "09d9527e2f24dfd22a75cf0efbde28c1f4505189339ec63ef7075b7087152ef8"
+  ]
+}

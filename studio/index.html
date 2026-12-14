@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Music Factory · Studio</title><link rel="stylesheet" href="/style.css">
+<header><div class="brand"><svg width="35" height="32" viewBox="0 0 35 32" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M3 13v6M10 6v20M17 3v26M24 9v14M31 13v6"/></svg> Music Factory</div>
+<span class="tag">STUDIO</span><div class="push"></div><button id="new">New song</button><button id="open">Open</button><button id="save">Save project</button><button id="export" class="primary">↓ Export WAV</button></header>
+<main>
+<section class="top"><div><div class="eyebrow">LOCAL SESSION <span id="saved"></span></div><input id="title" value="Untitled" maxlength="60" aria-label="Song title"></div>
+<div class="transport"><button id="home" title="Return to start">|◀</button><button id="play" aria-label="Play or pause" disabled>▶</button><button id="loop" title="Loop song">↻</button><span class="time"><b id="time">00:00</b> / <span id="end">00:19</span></span></div>
+<div class="tempo"><input id="bpm" min="50" max="220" type="number" value="100" aria-label="Tempo"> BPM <span>4 / 4</span><button id="click">Click</button></div></section>
+<div class="board"><div class="ruler line"><div class="rhead"><b>Tracks</b><span>VOL</span></div><div id="sections"></div></div><div id="tracks"></div><div id="head"></div></div>
+<section class="foot"><div id="msg" role="status">Loading the session…</div><div class="push"></div><label>Master <input type="range" id="master" min="-36" max="0" value="-8" step=".5"></label><output id="db"></output></section>
+<div class="lower"><article><div id="details"></div><div id="tools"></div></article>
+<article class="lyrics"><div class="row"><b>Lyrics</b><button id="expand">Expand ↗</button></div>
+<div id="vocalbar"><button id="rewindVoice">|◀</button><button id="practice">▶ Rehearse</button><button id="sing" class="red">● Record vocals</button><span id="counter"></span></div>
+<textarea id="words" placeholder="Write the first line…"></textarea></article></div>
+<footer>Music Factory &nbsp; / &nbsp; Local audio · 44.1 kHz <a href="/credits" target="_blank">Instrument credits ↗</a><button id="help">How to use</button></footer>
+</main>
+<dialog id="dialog"><div class="row"><h2 id="heading"></h2><button id="close">Close ×</button></div><div id="body"></div></dialog>
+<input hidden id="file" type="file"><script src="/audio.js"></script><script src="/studio.js"></script></html>
