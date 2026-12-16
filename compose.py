@@ -38,7 +38,7 @@ def main():
         return
     data = sys.stdin.buffer.read(LIMIT+1)
     if len(data)>LIMIT:
-        parser.error('Maximum input is 128 KiB')
+        parser.error('Maximum input is 512 KiB')
     try:
         project = build_project(json.loads(data))
     except (ValueError, KeyError, TypeError, AttributeError, OverflowError, RecursionError):
