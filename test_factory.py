@@ -122,6 +122,19 @@ class Studio(unittest.TestCase):
         with self.assertRaises(ValueError):
             shape('guitar',158,[[0,60,5,80]],4)
 
+    def test_studio_guitar_render(self):
+        import numpy as np
+        mid=server.midi(dict(part='guitar',bpm=158,notes=[[0,64,2,85],[2,67,2,92]],beats=4))
+        normal=engine.render('guitar',mid,1)
+        studio=engine.render('guitar',mid,1,studio_quality=True,bpm=158)
+        self.assertEqual(normal.shape,studio.shape)
+        self.assertTrue(np.all(np.isfinite(studio)))
+        self.assertGreater(abs(studio).max(),.01)
+        self.assertFalse(np.allclose(normal,studio))
+        with patch.object(engine,'available',return_value=False):
+            with self.assertRaises(ValueError):
+                engine.render('guitar',mid,1,studio_quality=True,bpm=158)
+
     def test_preview(self):
         import compose, wave, io
         project=mcp.build_project(dict(bpm=120,guitar=[[0,55,1,80]],keys=[[1,60,1,80]]))
