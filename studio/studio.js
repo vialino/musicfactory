@@ -107,7 +107,7 @@ function validate(p){
     }
   })
 }
-function payload(t,p=song){return {part:t.part,bpm:p.bpm,preset:t.preset,notes:t.notes,beats:p.bars*4}}
+function payload(t,p=song){return {part:t.part,bpm:p.bpm,preset:t.preset,notes:t.notes,beats:p.bars*4,studioQuality:t.studioQuality===true}}
 async function decode(blob){return ctx.decodeAudioData(await blob.arrayBuffer())}
 async function loadTrack(t,p){
   if(t.raw)return decode(t.raw)
@@ -136,13 +136,13 @@ async function replace(t,changes){
 async function audioTake(t,blob,label,at=0){
   const b=await decode(blob)
   if(b.duration+at>300)throw Error('Keep each recording within five minutes.')
-  await replace(t,{raw:blob,offset:at,label,notes:[],asset:null})
+  await replace(t,{raw:blob,offset:at,label,notes:[],asset:null,studioQuality:false})
 }
 function choose(accept,run){
   const input=$('file');input.value='';input.accept=accept
   input.onchange=()=>{if(input.files[0]?.size>134217728)return notice('Maximum file size is 128 MiB',true);if(input.files[0])task('Importing…',()=>run(input.files[0]))};input.click()
 }
-function name(t){return t.label||tr(config.options[t.part]?.[t.preset]||'Record or import')}
+function name(t){return t.label||tr(config.options[t.part]?.[t.preset]||'Record or import')+(t.studioQuality?' · Studio':'')}
 function draw(){
   $('tracks').innerHTML=song.tracks.map((t,i)=>`<div class="line ${i===selected?'chosen':''}" style="--c:${trackColor(i)}">
   <div class="strip"><div class="part"><b>${trackTitle(i)}</b><small>${esc(name(t))}</small></div>
@@ -227,6 +227,7 @@ function details(){
    ${selected>=5?`<button id="removeTrack">${language==='es'?'Eliminar pista':'Remove track'}</button>`:''}
    <button id="import">${tr(options?'↑ Import MIDI / audio':'↑ Import audio')}</button>
    ${options?'<button id="notes">' + tr('Edit notes') + '</button>':''}
+   ${t.notes.length?`<button id="perform">${language==='es'?'Interpretación de estudio':'Studio performance'}</button>`:''}
    ${t.notes.length?'<button id="vary">' + tr('New variation') + '</button><button id="mid">↓ MIDI</button>':''}
    <button id="record">${tr('● Record')}</button>
    ${t.history.length?'<button id="takes">' + tr('Takes') + ' ('+t.history.length+')</button>':''}
@@ -270,10 +271,16 @@ function details(){
       if(!options)throw Error('Use an audio file on vocals')
       const data=await request('parse',f)
       const notes=data.notes.map(([b,n,d,v])=>[b,n,d,v])
-      await replace(t,{notes,raw:null,asset:null,offset:0,label:''})
+      await replace(t,{notes,raw:null,asset:null,offset:0,label:'',studioQuality:false})
     }else await audioTake(t,f,f.name)
   })
   if($('notes'))$('notes').onclick=()=>editor(t)
+  if($('perform'))$('perform').onclick=()=>task(language==='es'?'Interpretando…':'Shaping performance…',async()=>{
+    if(t.raw||!t.notes.length)return
+    if(t.studioQuality&&!confirm(language==='es'?'¿Aplicar otra interpretación sobre esta toma?':'Apply another performance pass to this take?'))return
+    const data=await request('performance',{...payload(t),beats:Math.max(song.bars*4,...t.notes.map(([b,n,d])=>b+d))})
+    await replace(t,{notes:data.notes,studioQuality:true,asset:null})
+  })
   if($('vary'))$('vary').onclick=()=>task('Rendering variation…',async()=>{
     const notes=t.notes.map(([b,n,d,v])=>[Math.max(0,b+(Math.random()-.5)*.045),n,
       Math.max(.04,d*(.86+Math.random()*.23)),Math.min(126,Math.max(5,Math.round(v+Math.random()*22-11)))])
