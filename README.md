@@ -2,7 +2,7 @@
 
 [Español · Instalación y uso](LEEME.md)
 
-Make a track in a local browser studio. Edit MIDI on a grid, vary a performance, record vocals, mix five tracks and export stems or a stereo WAV. The studio opens empty on first use. No account, AI subscription, API key or separate audio service is required.
+Make a track in a local browser studio. Edit MIDI on a grid, vary a performance, record vocals, mix up to ten tracks and export stems or a stereo WAV. The studio opens empty on first use. No account, AI subscription, API key or separate audio service is required.
 
 ## Windows quick install
 
@@ -31,11 +31,17 @@ For setup and tests without opening a browser, run `.\Start.cmd --setup` on Wind
 
 After installation, playback and rendering work offline. To retry a failed sample download, restart the launcher. For a different computer, use a fresh download. Virtual environments are machine specific.
 
-**Save project** includes recordings and earlier takes. Autosave holds one session in this browser profile. Save before opening another project or clearing site data. Use **Export WAV** to share only the audible mix. Projects are limited to five minutes, 4096 notes per instrument and 128 MiB per imported project. Large sessions with take history can exceed this import limit.
+**Save project** includes recordings and earlier takes. Autosave holds one session in this browser profile. Save before opening another project or clearing site data. Use **Export WAV** to share only the audible mix. Projects are limited to ten tracks, five minutes, 4096 notes per instrument and 128 MiB per imported project. Large sessions with take history can exceed this import limit.
+
+## Ten tracks and studio performances
+
+Existing five-track projects open unchanged. Select a track and choose **Add track** to add another guitar, bass, keyboard, drum or audio/vocal slot, up to ten tracks. Additional tracks have independent presets, mixing and takes. Exported stems include the track number. The first five slots remain for backward compatibility. During project load, rendering progress is shown per track.
+
+**Studio performance** is an opt-in, deterministic edit of note timing, accents and duration based on the instrument and shared groove. Earlier takes preserve the original. It is not a new sample library or a substitute for live recording. In this mode, the renderer refuses missing sample banks. Existing tracks are not changed automatically.
 
 ## Sounds
 
-The installer verifies SHA-256 hashes for Big Rusty Drums, Black and Blue Basses, jRhodes3d and three cabinet responses. See [credits and sources](CREDITS.md). The studio uses a simple synthesizer for missing libraries.
+The installer verifies SHA-256 hashes for Big Rusty Drums, Black and Blue Basses, jRhodes3d and three cabinet responses. See [credits and sources](CREDITS.md). The studio uses a simple synthesizer for missing libraries in ordinary mode. Studio performance refuses synthesis when a sample bank is missing.
 
 The included FreePats FSBS electric guitar plays immediately, even in basic mode. Its five presets use 122 bridge-pickup recordings across 19 sampled pitches, with alternating takes and softer attacks where available. The included amp uses filter-based cabinet processing when the optional impulse responses are absent.
 
