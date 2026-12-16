@@ -52,6 +52,9 @@ class Studio(unittest.TestCase):
                 check(413,'/render','POST',b'',**headers)
                 check(400,'/render','POST',b'{}',**headers)
                 check(200,'/render','POST',b'{"part":"keys","bpm":120,"preset":0,"notes":[[0,60,1,80]]}',**headers)
+                check(200,'/performance','POST',b'{"part":"keys","bpm":120,"beats":4,"notes":[[0,60,1,80]]}',**headers)
+                with patch.object(server,'available',return_value=False):
+                    check(400,'/render','POST',b'{"part":"keys","bpm":120,"preset":0,"studioQuality":true,"notes":[[0,60,1,80]]}',**headers)
             finally:
                 http.shutdown()
                 thread.join()
@@ -95,6 +98,29 @@ class Studio(unittest.TestCase):
                 mid=server.midi(dict(part='guitar',bpm=110,notes=[[0,40,.25,54],[1,40,.5,99]]))
                 for preset in range(5):
                     self.assertGreater(abs(engine.render('guitar',mid,preset)).max(),.01)
+
+    def test_ten_tracks(self):
+        extra=[dict(part='guitar',preset=1,notes=[[0,64,1,80]]) for _ in range(5)]
+        p=mcp.build_project(dict(bpm=158,extra_tracks=extra))
+        self.assertEqual(len(p['tracks']),10)
+        self.assertEqual(p['tracks'][5]['preset'],1)
+        self.assertEqual(p['tracks'][4]['part'],'voice')
+        self.assertEqual(len(mcp.build_project(dict(bpm=120,keys=[[0,60,1,80]]))['tracks']),5)
+        for bad in [extra+[extra[0]], [dict(part='voice',notes=[])],
+                    [dict(part='bass',preset=4,notes=[[0,36,1,80]])]]:
+            with self.assertRaises(ValueError):
+                mcp.build_project(dict(bpm=158,extra_tracks=bad))
+
+    def test_performance(self):
+        from performance import shape
+        rows=[[0,52,1,90],[0,56,1,90],[0,59,1,90],[2,59,1,90]]
+        take=shape('guitar',158,rows,4)
+        self.assertEqual(take,shape('guitar',158,rows,4))
+        self.assertEqual(sorted(r[1] for r in take),sorted(r[1] for r in rows))
+        self.assertGreater(len({r[0] for r in take[:3]}),1)
+        self.assertTrue(all(0<=b<b+d<=4 and 1<=v<=127 for b,n,d,v in take))
+        with self.assertRaises(ValueError):
+            shape('guitar',158,[[0,60,5,80]],4)
 
     def test_preview(self):
         import compose, wave, io
