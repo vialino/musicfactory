@@ -108,7 +108,7 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError()
             if data.get('studioQuality',False) is True and not available(part):
                 return self.send({'error':'Studio quality requires installed samples. Restart setup to install the missing library.'},status=400)
-            self.send(wav(render(part,mid,preset)),'audio/wav')
+            self.send(wav(render(part,mid,preset,studio_quality=data.get('studioQuality',False) is True,bpm=int(data['bpm']))),'audio/wav')
         except Exception:
             self.send({'error':'Check instrument, MIDI and notes. Limit 4096 notes and five minutes.'},status=400)
         finally:
