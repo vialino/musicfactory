@@ -291,7 +291,7 @@ function details(){
   if($('takes'))$('takes').onclick=()=>{
     modal('Earlier takes',t.history.map((x,i)=>`<p><button data-take="${i}">${tr('Restore')}</button> &nbsp; ${i+1} · ${esc(name(x))} · ${x.raw?'Audio':x.notes.length+tr(' notes')}</p>`).join(''))
     document.querySelectorAll('[data-take]').forEach(btn=>btn.onclick=()=>{
-      $('dialog').close();task('Restoring take…',()=>replace(t,t.history[+btn.dataset.take]))
+      $('dialog').close();task('Restoring take…',()=>{const take=t.history[+btn.dataset.take];return replace(t,{...take,studioQuality:take.studioQuality===true})})
     })
   }
 }
@@ -357,7 +357,7 @@ function editor(t){
   $('apply').onclick=()=>{
     $('dialog').close()
     task('Rendering notes…',async()=>{
-      await replace(t,{notes:list,raw:null,asset:null,label:'',offset:0})
+      await replace(t,{notes:list,raw:null,asset:null,label:'',offset:0,studioQuality:false})
       const bars=Math.ceil(Math.max(0,...list.map(([b,n,d])=>b+d))/4)
       if(bars>song.bars){song.bars=bars;song.form=false;draw();changed()}
     })
