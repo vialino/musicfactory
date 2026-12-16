@@ -99,12 +99,19 @@ def notes(m):
     return sorted(result),round((t+1.6)*SR)
 
 
-def place(dst,src,offset,duration,gain,shift=0,tail=.06):
+def place(dst,src,offset,duration,gain,shift=0,tail=.06,vibrato=0):
     speed=2**(shift/12)
     size=min(dst.shape[1]-offset,int((duration+tail)*SR),int(src.shape[1]/speed))
     if size<=0: return
-    if shift:
-        idx=np.arange(size)*speed
+    if shift or vibrato:
+        if vibrato:
+            time=np.arange(size)/SR
+            # A delayed, gradually widening vibrato on an actual sampled sustain.
+            cents=vibrato*np.clip((time-.16)/.23,0,1)*np.sin(2*np.pi*5.2*time)
+            idx=np.r_[0,np.cumsum(speed*2**(cents[:-1]/1200))]
+            idx=np.minimum(idx,src.shape[1]-1)
+        else:
+            idx=np.arange(size)*speed
         original=np.arange(min(src.shape[1],int(idx[-1])+2))
         a=np.array([np.interp(idx,original,row[:len(original)]) for row in src],dtype='f')
     else: a=src[:,:size].copy()
@@ -113,7 +120,7 @@ def place(dst,src,offset,duration,gain,shift=0,tail=.06):
     dst[:,offset:offset+size]+=a*gain
 
 
-def guitar_voice(out,n,v,start,duration,count,octave,cents=0):
+def guitar_voice(out,n,v,start,duration,count,octave,cents=0,vibrato=0,pick_up=None):
     if not STANDARD:
         target = n+octave
         root = min(FSBS, key=lambda key: abs(key-target))
@@ -125,10 +132,11 @@ def guitar_voice(out,n,v,start,duration,count,octave,cents=0):
         if duration < .15:
             x = x[:,:11025]*np.exp(-np.arange(min(x.shape[1],11025))*17/SR)
         place(out,x,round(start*SR),duration,.38*(v/108)**1.35,
-              target-root+cents/100,.025 if duration<.15 else .12)
+              target-root+cents/100,.025 if duration<.15 else .12,vibrato=vibrato)
         return
     mute=duration<.127
-    art=('Mute_' if mute else 'Sus_')+('Up' if int(start*3.87+.5)%2 else 'Down')
+    up=int(start*3.87+.5)%2 if pick_up is None else pick_up
+    art=('Mute_' if mute else 'Sus_')+('Up' if up else 'Down')
     root=min(76,max(40,n+octave))
     pitch='c c# d d# e f f# g g# a a# b'.split()[root%12]+str(root//12-1)
     variant=(count+octave//3)%8+1
@@ -137,7 +145,7 @@ def guitar_voice(out,n,v,start,duration,count,octave,cents=0):
         onset=max(0,np.argmax(abs(x[:3000])>.025)-58)
         gain=.19/max(.06,np.std(x[onset:onset+2500]))**.75*(v/108)**1.6
         offset=round(start*SR)+side*245+octave*26
-        place(out[side:side+1],x[None,onset:],offset,duration,gain,n+octave-root+cents/100,.014 if mute else .07)
+        place(out[side:side+1],x[None,onset:],offset,duration,gain,n+octave-root+cents/100,.014 if mute else .07,vibrato=vibrato)
 
 
 
@@ -183,20 +191,26 @@ for instrument in OPTIONS:
 
 
 
-def render(part,m,preset=0):
+def render(part,m,preset=0,studio_quality=False,bpm=120):
     events,size=notes(m)
-    if not available(part): return synth(part,events,size)
+    if not available(part):
+        if studio_quality: raise ValueError('Missing studio sample bank')
+        return synth(part,events,size)
     y=np.zeros((2,size),'f')
     shimmer=part=='guitar' and preset in (0,2)
     if shimmer: upper=np.zeros_like(y)
     hits=Counter()
-    for start,n,v,d in events:
+    for index,(start,n,v,d) in enumerate(events):
         pos=round(start*SR)
         count=hits[n]
         hits[n]+=1
         if part=='guitar':
             if not 28<=n<=88: continue
-            guitar_voice(y,n,v,start,d,count,0)
+            # Do not add solo vibrato to notes in a strummed chord.
+            single=(index==0 or start-events[index-1][0]>.04) and (index+1==len(events) or events[index+1][0]-start>.04)
+            vibrato=(12+v/16) if studio_quality and preset in (1,4) and single and d>.38 else 0
+            pick_up=round(start*bpm/30)%2 if studio_quality else None
+            guitar_voice(y,n,v,start,d,count,0,vibrato=vibrato,pick_up=pick_up)
             if shimmer and preset==0: guitar_voice(upper,n,v,start,d,count,12)
             if preset==2:
                 # Double the lower courses at the octave and the top two in unison.
@@ -229,11 +243,13 @@ def render(part,m,preset=0):
     if part=='guitar':
         if preset==0: y=.5*y+.85*upper
         if preset==1:
-            y=Pedalboard([PeakFilter(cutoff_frequency_hz=750,gain_db=5),LowpassFilter(3550)])(y,SR)
+            y=Pedalboard([PeakFilter(cutoff_frequency_hz=750,gain_db=2.5 if studio_quality else 5),LowpassFilter(4800 if studio_quality else 3550)])(y,SR)
         if preset==2:
             y=Pedalboard([HighpassFilter(145),Compressor(threshold_db=-23,ratio=4,attack_ms=5,release_ms=125)])(.78*y+.56*upper,SR)
         recipe=[('2x12_closed',1.8,.14,.19),('4x12_straight',10,.11,.08),
                 ('1x12_open',2.2,.14,.12),('4x12_straight',16,.085,.045),('1x12_open',1.05,.125,.075)][preset]
+        if studio_quality and preset==1:
+            recipe=('1x12_open',3.2,.11,.08)  # less saturation, retain pick attack
         # Bound oversampling memory by processing with overlap.
         block=SR*12
         z=np.zeros_like(y)
