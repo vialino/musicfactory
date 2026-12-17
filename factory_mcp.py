@@ -13,7 +13,7 @@ TRACK = {'type':'array', 'maxItems':4096, 'items':{
 EXTRA = {'type':'array','maxItems':5,'items':{'type':'object',
     'required':['part','notes'],'additionalProperties':False,'properties':{
         'part':{'enum':list(PARTS)},'notes':TRACK,
-        'preset':{'type':'integer','minimum':0,'maximum':4}}}}
+        'preset':{'type':'integer','minimum':0,'maximum':9}}}}
 TOOLS = [
     dict(name='instruments', description='List studio instruments, ranges and note format.',
          inputSchema={'type':'object','properties':{},'additionalProperties':False}),
@@ -23,12 +23,12 @@ TOOLS = [
         '4/4, max 120 bars or 300 seconds. Up to five extra instrument tracks. Include at least one note.'),
         inputSchema={'type':'object', 'additionalProperties':False, 'required':['bpm'],
                      'properties':{'bpm':{'type':'integer','minimum':50,'maximum':220},
-                                   **{p:TRACK for p in PARTS}, 'extra_tracks':EXTRA}})]
+                                   'guitar_preset':{'type':'integer','minimum':0,'maximum':9}, **{p:TRACK for p in PARTS}, 'extra_tracks':EXTRA}})]
 
 
 def build_project(args):
     bpm = args['bpm']
-    if type(bpm)!=int or not 50<=bpm<=220 or set(args)-set(PARTS)-{'bpm','extra_tracks'}:
+    if type(bpm)!=int or not 50<=bpm<=220 or set(args)-set(PARTS)-{'bpm','extra_tracks','guitar_preset'}:
         raise ValueError()
     end = 0
     tracks = []
@@ -36,11 +36,15 @@ def build_project(args):
     if type(extras)!=list or len(extras)>5:
         raise ValueError()
     spec=[(p,args.get(p,[]),0) for p in (*PARTS,'voice')]
+    preset=args.get('guitar_preset',0)
+    if type(preset)!=int or not 0<=preset<=9:
+        raise ValueError()
+    spec[0]=('guitar',args.get('guitar',[]),preset)
     for item in extras:
         if type(item)!=dict or set(item)-{'part','notes','preset'} or item.get('part') not in PARTS or 'notes' not in item:
             raise ValueError()
         preset=item.get('preset',0)
-        if type(preset)!=int or not 0<=preset< (5 if item['part']=='guitar' else 2):
+        if type(preset)!=int or not 0<=preset< (10 if item['part']=='guitar' else 2):
             raise ValueError()
         spec.append((item['part'],item['notes'],preset))
     for part,rows,preset in spec:
@@ -99,7 +103,7 @@ def dispatch(method, params):
     if name=='instruments' and args=={}:
         text=('Guitar 28–88, bass 16–72, keys 0–127, drums 36/37/38/41/42/45/47/49. '
               'Use [start beat, MIDI pitch, duration beats, velocity 1–127]. '
-              'Studio selects locally installed samples or built-in synthesis.')
+              'Guitar presets 5 Green Rhythm, 6 Green Clean Lead, 7 Green Rock Lead, 8 Standard Rock Lead, 9 Standard Harmony. Standard requires personal installation.')
     elif name=='create_project' and type(args)==dict:
         text=create(args)
     else:
