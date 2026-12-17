@@ -1,7 +1,8 @@
 import io, json, mido, threading
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from engine import OPTIONS, render, notes, wav
+from engine import guitar_ready, OPTIONS, render, notes, wav, available
+from performance import shape
 PARTS=tuple(OPTIONS)
 def events(mid,bpm):
     rows,_=notes(mid)
@@ -68,7 +69,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.send({}, status=403)
         if self.path == '/favicon.ico': return self.send(b'', 'image/x-icon', 204)
         if self.path == '/session':
-            return self.send(dict(options=OPTIONS, bpm=100))
+            return self.send(dict(options=OPTIONS, bpm=100, missingGuitars=[i for i in range(5,len(OPTIONS['guitar'])) if not guitar_ready(i)]))
         if self.path not in FILES:
             return self.send({}, status=404)
         path, kind = FILES[self.path]
@@ -77,7 +78,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if not self.valid():
             return self.send({}, status=403)
-        if self.path not in ('/parse','/render','/midi'):
+        if self.path not in ('/parse','/render','/midi','/performance'):
             return self.send({}, status=404)
         if not lock.acquire(False):
             return self.send({'error':'Studio busy'}, status=429)
@@ -94,6 +95,9 @@ class Handler(BaseHTTPRequestHandler):
                 bpm = round(mido.tempo2bpm(next((e.tempo for e in mid if e.type=='set_tempo'),500000)))
                 return self.send(dict(notes=events(mid,bpm), bpm=bpm))
             data = json.loads(raw)
+            if self.path == '/performance':
+                shaped = shape(data['part'], data['bpm'], data['notes'], data['beats'], data.get('seed',17))
+                return self.send({'notes':shaped})
             mid = midi(data)
             if self.path == '/midi':
                 buf = io.BytesIO()
@@ -102,7 +106,11 @@ class Handler(BaseHTTPRequestHandler):
             part, preset = data['part'], data['preset']
             if type(preset)!=int or not 0<=preset<len(OPTIONS[part]):
                 raise ValueError()
-            self.send(wav(render(part,mid,preset)),'audio/wav')
+            if part=='guitar' and not guitar_ready(preset):
+                return self.send({'error':'Install '+('Green via setup' if preset<8 else 'Standard Guitar per README')+' and restart.'},status=400)
+            if data.get('studioQuality',False) is True and not available(part):
+                return self.send({'error':'Studio quality requires installed samples. Restart setup to install the missing library.'},status=400)
+            self.send(wav(render(part,mid,preset,studio_quality=data.get('studioQuality',False) is True,bpm=int(data['bpm']))),'audio/wav')
         except Exception:
             self.send({'error':'Check instrument, MIDI and notes. Limit 4096 notes and five minutes.'},status=400)
         finally:

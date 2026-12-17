@@ -2,6 +2,11 @@
 let song,config,selected=0,busy=false,db,saveTimer,revision=0
 const ids=['guitar','bass','keys','drums','voice']
 const trackNames=['Guitar','Bass','Keys','Drums','Vocals']
+const MAX_TRACKS=10
+const partNames=Object.fromEntries(ids.map((p,i)=>[p,trackNames[i]]))
+function trackTitle(i){const part=song.tracks[i].part, count=song.tracks.slice(0,i+1).filter(t=>t.part===part).length;return tr(partNames[part])+(count>1?' '+count:'')}
+function trackColor(i){return colors[i%colors.length]}
+function emptyTrack(part){return {part,volume:defaults[ids.indexOf(part)],mute:false,solo:false,pan:0,offset:0,preset:0,notes:[],asset:null,label:'',raw:null,history:[]}}
 let names=trackNames.map(tr)
 let messageKey='', saveKey=''
 function savedStatus(key){saveKey=key;$('saved').textContent=tr(key)}
@@ -59,26 +64,36 @@ function connect(){
 }
 function changed(){
   savedStatus('· Saving…')
-  clearTimeout(saveTimer);const id=++revision
-  saveTimer=setTimeout(()=>{
-    if(!db){savedStatus('· Use Save project');return}
-    const tx=db.transaction('session','readwrite')
-    tx.objectStore('session').put(project(),'current')
-    tx.oncomplete=()=>{if(id===revision)savedStatus('· Saved here')}
-    tx.onabort=()=>{savedStatus('· Use Save project')}
-  },250)
+  clearTimeout(saveTimer)
+  ++revision
+  saveTimer=setTimeout(flushSave,250)
 }
+function flushSave(){
+  if(!saveTimer)return
+  clearTimeout(saveTimer)
+  saveTimer=null
+  const id=revision
+  const failed=()=>{if(id===revision)savedStatus('· Use Save project')}
+  if(!db)return failed()
+  try{
+    const tx=db.transaction('session','readwrite')
+    tx.oncomplete=()=>{if(id===revision)savedStatus('· Saved here')}
+    tx.onabort=failed
+    tx.objectStore('session').put(project(),'current')
+  }catch{failed()}
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flushSave()})
+window.addEventListener('pagehide',flushSave)
 async function dataURL(blob){
   return new Promise((ok,no)=>{const reader=new FileReader()
     reader.onload=()=>ok(reader.result);reader.onerror=()=>no(reader.error);reader.readAsDataURL(blob)})
 }
-async function saveProject(){
-  const p=project()
+async function saveProject(p=project()){
   for(const t of p.tracks){
     t.history=t.history.map(x=>({...x}))
     for(const x of [t,...t.history])if(x.raw)x.raw=await dataURL(x.raw)
   }
-  download(new Blob([JSON.stringify(p)],{type:'application/json'}),song.title+'.musicfactory')
+  download(new Blob([JSON.stringify(p)],{type:'application/json'}),p.title+'.musicfactory')
 }
 function restoreBlob(str){
   const bytes=atob(str.slice(str.indexOf(',')+1))
@@ -87,13 +102,14 @@ function restoreBlob(str){
   return new Blob([a])
 }
 function validate(p){
-  if(p.bars*240>300*p.bpm||p.form||p.version!==1||p.tracks?.length!==5||typeof p.title!=='string'||typeof p.words!=='string'||
+  if(p.bars*240>300*p.bpm||p.form||p.version!==1||!Array.isArray(p.tracks)||p.tracks.length<5||p.tracks.length>MAX_TRACKS||typeof p.title!=='string'||typeof p.words!=='string'||
     !Number.isInteger(p.bars)||p.bars<1||p.bars>275||!Number.isInteger(p.bpm)||p.bpm<50||p.bpm>220||
     !Number.isFinite(p.master)||p.master>0||p.master< -36)throw Error('Invalid project')
   p.tracks.forEach((t,i)=>{
+    if(!ids.includes(t.part)||(i<5&&t.part!==ids[i]))throw Error('Invalid instrument')
     if(!Array.isArray(t.history)||t.history.length>6)throw Error('Invalid takes')
     for(const x of [t,...t.history]){
-      if(x.part!==ids[i]||![x.volume,x.pan,x.offset,x.preset].every(Number.isFinite)||
+      if(x.part!==t.part||![x.volume,x.pan,x.offset,x.preset].every(Number.isFinite)||
         x.volume>6||x.volume< -60||Math.abs(x.pan)>1||Math.abs(x.offset)>300||
         !Array.isArray(x.notes)||x.notes.some(r=>!Array.isArray(r)||r.length!==4||!r.every(Number.isFinite))||
         x.asset||x.notes.length>4096||typeof x.label!=='string'||!Number.isInteger(x.preset)||x.preset<0||x.preset>=(config.options[x.part]?.length||1))throw Error('Invalid track')
@@ -101,7 +117,7 @@ function validate(p){
     }
   })
 }
-function payload(t,p=song){return {part:t.part,bpm:p.bpm,preset:t.preset,notes:t.notes,beats:p.bars*4}}
+function payload(t,p=song){return {part:t.part,bpm:p.bpm,preset:t.preset,notes:t.notes,beats:p.bars*4,studioQuality:t.studioQuality===true}}
 async function decode(blob){return ctx.decodeAudioData(await blob.arrayBuffer())}
 async function loadTrack(t,p){
   if(t.raw)return decode(t.raw)
@@ -111,7 +127,10 @@ async function loadTrack(t,p){
 }
 async function load(p){
   validate(p);stop(true)
-  for(const t of p.tracks)t.buffer=await loadTrack(t,p)
+  for(const [i,t] of p.tracks.entries()){
+    notice((language==='es'?'Renderizando pista ':'Rendering track ')+(i+1)+' / '+p.tracks.length+' · '+tr(partNames[t.part]))
+    t.buffer=await loadTrack(t,p)
+  }
   song=p;selected=0
   $('title').value=p.title;$('words').value=p.words;$('bpm').value=p.bpm;$('master').value=p.master
   $('play').disabled=false
@@ -127,19 +146,19 @@ async function replace(t,changes){
 async function audioTake(t,blob,label,at=0){
   const b=await decode(blob)
   if(b.duration+at>300)throw Error('Keep each recording within five minutes.')
-  await replace(t,{raw:blob,offset:at,label,notes:[],asset:null})
+  await replace(t,{raw:blob,offset:at,label,notes:[],asset:null,studioQuality:false})
 }
 function choose(accept,run){
   const input=$('file');input.value='';input.accept=accept
   input.onchange=()=>{if(input.files[0]?.size>134217728)return notice('Maximum file size is 128 MiB',true);if(input.files[0])task('Importing…',()=>run(input.files[0]))};input.click()
 }
-function name(t){return t.label||tr(config.options[t.part]?.[t.preset]||'Record or import')}
+function name(t){return t.label||tr(config.options[t.part]?.[t.preset]||'Record or import')+(t.studioQuality?' · Studio':'')}
 function draw(){
-  $('tracks').innerHTML=song.tracks.map((t,i)=>`<div class="line ${i===selected?'chosen':''}" style="--c:${colors[i]}">
-  <div class="strip"><div class="part"><b>${names[i]}</b><small>${esc(name(t))}</small></div>
-  <button title="${tr('Mute')} ${names[i]}" class="mute ${t.mute?'active':''}">M</button><button title="${tr('Solo')} ${names[i]}" class="solo ${t.solo?'active':''}">S</button>
-  <div class="slider"><input aria-label="${language==='es'?'Volumen de '+names[i]:names[i]+' volume'}" type="range" min="-60" max="6" step=".1" value="${t.volume}"><small>${t.volume.toFixed(1)} dB</small></div></div>
-  <div class="lane"><canvas></canvas><span>${t.buffer?'':i===4?tr('＋   Record vocals or import audio'):tr('＋   Write notes or import a tune')}</span></div></div>`).join('')
+  $('tracks').innerHTML=song.tracks.map((t,i)=>`<div class="line ${i===selected?'chosen':''}" style="--c:${trackColor(i)}">
+  <div class="strip"><div class="part"><b>${trackTitle(i)}</b><small>${esc(name(t))}</small></div>
+  <button title="${tr('Mute')} ${trackTitle(i)}" class="mute ${t.mute?'active':''}">M</button><button title="${tr('Solo')} ${trackTitle(i)}" class="solo ${t.solo?'active':''}">S</button>
+  <div class="slider"><input aria-label="${language==='es'?'Volumen de '+trackTitle(i):trackTitle(i)+' volume'}" type="range" min="-60" max="6" step=".1" value="${t.volume}"><small>${t.volume.toFixed(1)} dB</small></div></div>
+  <div class="lane"><canvas></canvas><span>${t.buffer?'':t.part==='voice'?tr('＋   Record vocals or import audio'):tr('＋   Write notes or import a tune')}</span></div></div>`).join('')
   document.querySelectorAll('.strip').forEach((el,i)=>{
     const t=song.tracks[i]
     el.onclick=e=>{if(e.target.closest('button,input'))return;selectTrack(i)}
@@ -174,9 +193,9 @@ function paint(){
     if(!b)return
     const c=cv.getContext('2d'),w=cv.width,h=cv.height,per=b.sampleRate*duration()/w
     const x0=t.offset*w/duration(),dw=b.duration*w/duration(),a=b.getChannelData(0)
-    c.fillStyle=colors[i]+'19';c.beginPath();c.roundRect(x0,10,dw,h-20,10);c.fill()
-    c.strokeStyle=colors[i]+'63';c.stroke()
-    c.fillStyle=colors[i]
+    c.fillStyle=trackColor(i)+'19';c.beginPath();c.roundRect(x0,10,dw,h-20,10);c.fill()
+    c.strokeStyle=trackColor(i)+'63';c.stroke()
+    c.fillStyle=trackColor(i)
     for(let x=Math.max(0,Math.floor(x0));x<Math.min(w,x0+dw);x+=4){
       let peak=0
       for(let j=Math.max(0,Math.floor((x-x0)*per));j<Math.min(a.length,(x-x0+4)*per);j+=7)peak=Math.max(peak,Math.abs(a[j]))
@@ -212,15 +231,34 @@ function modal(title,html){
 }
 function details(){
   const t=song.tracks[selected],options=config.options[t.part],isAudio=!!t.raw
-  $('details').innerHTML=`<div class="row"><b style="color:${colors[selected]}">${names[selected]}</b>
-  ${options&&!isAudio?`<select id="instrument" aria-label="${tr('Instrument voice')}">${options.map((n,i)=>`<option value="${i}" ${i===t.preset?'selected':''}>${esc(tr(n))}</option>`).join('')}</select>`:`<small>${esc(name(t))}</small>`}</div>`
-  $('tools').innerHTML=`<button id="import">${tr(options?'↑ Import MIDI / audio':'↑ Import audio')}</button>
+  $('details').innerHTML=`<div class="row"><b style="color:${trackColor(selected)}">${trackTitle(selected)}</b>
+  ${options&&!isAudio?`<select id="instrument" aria-label="${tr('Instrument voice')}">${options.map((n,i)=>`<option value="${i}" ${t.part==="guitar"&&config.missingGuitars?.includes(i)?"disabled":""} ${i===t.preset?'selected':''}>${esc(tr(n))}${t.part==='guitar'&&config.missingGuitars?.includes(i)?' · '+(language==='es'?'sin instalar':'not installed'):''}</option>`).join('')}</select>`:`<small>${esc(name(t))}</small>`}</div>`
+  $('tools').innerHTML=`<button id="addTrack" ${song.tracks.length>=MAX_TRACKS?'disabled':''}>${language==='es'?'＋ Añadir pista':'＋ Add track'} (${song.tracks.length}/${MAX_TRACKS})</button>
+   ${selected>=5?`<button id="removeTrack">${language==='es'?'Eliminar pista':'Remove track'}</button>`:''}
+   <button id="import">${tr(options?'↑ Import MIDI / audio':'↑ Import audio')}</button>
    ${options?'<button id="notes">' + tr('Edit notes') + '</button>':''}
+   ${t.notes.length?`<button id="perform">${language==='es'?'Interpretación de estudio':'Studio performance'}</button>`:''}
    ${t.notes.length?'<button id="vary">' + tr('New variation') + '</button><button id="mid">↓ MIDI</button>':''}
    <button id="record">${tr('● Record')}</button>
    ${t.history.length?'<button id="takes">' + tr('Takes') + ' ('+t.history.length+')</button>':''}
    ${t.buffer?'<button id="stem">' + tr('↓ Stem') + '</button><label>' + tr('Start ms') + ' <input id="shift" type="number" step="10" min="-299990" max="299990" value="'+Math.round(t.offset*1000)+'"></label>':''}
    <label>${tr('Pan')} <input type="range" min="-1" max="1" step=".05" value="${t.pan}" id="pan" style="width:82px"></label>`
+  $('addTrack').onclick=()=>{
+    if(busy||rec||requestingMic||song.tracks.length>=MAX_TRACKS)return
+    modal(language==='es'?'Añadir pista':'Add track',`<div class="actions"><select id="newPart">${ids.map(p=>`<option value="${p}">${esc(tr(partNames[p]))}</option>`).join('')}</select><button id="confirmTrack" class="primary">${language==='es'?'Añadir':'Add'}</button></div>`)
+    $('confirmTrack').onclick=()=>{
+      if(busy||rec||requestingMic||song.tracks.length>=MAX_TRACKS)return
+      const part=$('newPart').value
+      if(!ids.includes(part))return
+      stop();song.tracks.push(emptyTrack(part));selected=song.tracks.length-1
+      $('dialog').close();draw();changed()
+    }
+  }
+  if($('removeTrack'))$('removeTrack').onclick=()=>{
+    if(busy||rec||requestingMic||selected<5)return
+    if(!confirm(language==='es'?'¿Eliminar esta pista y sus tomas?':'Remove this track and its takes?'))return
+    stop();song.tracks.splice(selected,1);selected=Math.min(selected,song.tracks.length-1);draw();changed()
+  }
   $('pan').oninput=e=>{t.pan=+e.target.value;changed();updateLevels()}
   if($('shift'))$('shift').onchange=e=>{
     stop();t.offset=Math.min(300-t.buffer.duration,Math.max(-t.buffer.duration+.1,+e.target.value/1000))
@@ -243,21 +281,27 @@ function details(){
       if(!options)throw Error('Use an audio file on vocals')
       const data=await request('parse',f)
       const notes=data.notes.map(([b,n,d,v])=>[b,n,d,v])
-      await replace(t,{notes,raw:null,asset:null,offset:0,label:''})
+      await replace(t,{notes,raw:null,asset:null,offset:0,label:'',studioQuality:false})
     }else await audioTake(t,f,f.name)
   })
   if($('notes'))$('notes').onclick=()=>editor(t)
+  if($('perform'))$('perform').onclick=()=>task(language==='es'?'Interpretando…':'Shaping performance…',async()=>{
+    if(t.raw||!t.notes.length)return
+    if(t.studioQuality&&!confirm(language==='es'?'¿Aplicar otra interpretación sobre esta toma?':'Apply another performance pass to this take?'))return
+    const data=await request('performance',{...payload(t),beats:Math.max(song.bars*4,...t.notes.map(([b,n,d])=>b+d))})
+    await replace(t,{notes:data.notes,studioQuality:true,asset:null})
+  })
   if($('vary'))$('vary').onclick=()=>task('Rendering variation…',async()=>{
     const notes=t.notes.map(([b,n,d,v])=>[Math.max(0,b+(Math.random()-.5)*.045),n,
       Math.max(.04,d*(.86+Math.random()*.23)),Math.min(126,Math.max(5,Math.round(v+Math.random()*22-11)))])
     await replace(t,{notes,asset:null})
   })
-  if($('mid'))$('mid').onclick=()=>task('Preparing MIDI…',async()=>download(await request('midi',payload(t)),t.part+'.mid'))
-  if($('stem'))$('stem').onclick=()=>download(wav(Array.from({length:t.buffer.numberOfChannels},(_,j)=>t.buffer.getChannelData(j)),t.buffer.sampleRate),song.title+'-'+t.part+'.wav')
+  if($('mid'))$('mid').onclick=()=>task('Preparing MIDI…',async()=>download(await request('midi',payload(t)),(selected+1)+'-'+t.part+'.mid'))
+  if($('stem'))$('stem').onclick=()=>download(wav(Array.from({length:t.buffer.numberOfChannels},(_,j)=>t.buffer.getChannelData(j)),t.buffer.sampleRate),song.title+'-'+(selected+1)+'-'+t.part+'.wav')
   if($('takes'))$('takes').onclick=()=>{
     modal('Earlier takes',t.history.map((x,i)=>`<p><button data-take="${i}">${tr('Restore')}</button> &nbsp; ${i+1} · ${esc(name(x))} · ${x.raw?'Audio':x.notes.length+tr(' notes')}</p>`).join(''))
     document.querySelectorAll('[data-take]').forEach(btn=>btn.onclick=()=>{
-      $('dialog').close();task('Restoring take…',()=>replace(t,t.history[+btn.dataset.take]))
+      $('dialog').close();task('Restoring take…',()=>{const take=t.history[+btn.dataset.take];return replace(t,{...take,studioQuality:take.studioQuality===true})})
     })
   }
 }
@@ -267,7 +311,7 @@ function editor(t){
   const drum=t.part==='drums',kit={36:'Kick',37:'Side',38:'Snare',41:'Low',42:'Hat',45:'Mid',47:'High',49:'Crash'}
   let list=structuredClone(t.notes),bar=Math.min(song.bars-1,Math.floor(offset*song.bpm/240)),base={guitar:43,bass:23,keys:50,drums:36}[t.part]
   let undo=[]
-  modal(tr('Write · ')+names[selected],`<div class="actions"><button id="prev">‹</button><label>${tr('Bar')} <input id="bar" type="number" min="1" max="120" value="${bar+1}"></label><button id="next">›</button>
+  modal(tr('Write · ')+trackTitle(selected),`<div class="actions"><button id="prev">‹</button><label>${tr('Bar')} <input id="bar" type="number" min="1" max="120" value="${bar+1}"></label><button id="next">›</button>
   ${drum?'':'<button id="low">− Oct</button><button id="high">+ Oct</button>'}
   <label>${tr('Length')} <select id="length"><option value=".25">1/16</option><option value=".5" selected>1/8</option><option value="1">1/4</option><option value="2">1/2</option><option value="4">${tr('Whole')}</option></select></label>
   <label>${tr('Velocity')} <input id="vel" type="number" value="86" min="1" max="127"></label></div>
@@ -290,7 +334,7 @@ function editor(t){
     for(const [b,n,d] of list){
       const x=56+(b-4*bar)*196,j=pitches().indexOf(n)
       if(j>=0&&x<840&&x+d*196>56){
-        g.fillStyle=colors[selected];g.fillRect(Math.max(56,x),j*h+1,Math.max(3,Math.min(840,x+d*196)-Math.max(56,x)-2),h-3)
+        g.fillStyle=trackColor(selected);g.fillRect(Math.max(56,x),j*h+1,Math.max(3,Math.min(840,x+d*196)-Math.max(56,x)-2),h-3)
       }
     }
     $('count').textContent=list.length+(language==='es'?' notas · Pulsa una celda para añadir una nota o una nota para quitarla. Cada columna equivale a una semicorchea.':' notes · Click a cell to add a note or an existing note to remove it. Each column is a sixteenth note.')
@@ -323,7 +367,7 @@ function editor(t){
   $('apply').onclick=()=>{
     $('dialog').close()
     task('Rendering notes…',async()=>{
-      await replace(t,{notes:list,raw:null,asset:null,label:'',offset:0})
+      await replace(t,{notes:list,raw:null,asset:null,label:'',offset:0,studioQuality:false})
       const bars=Math.ceil(Math.max(0,...list.map(([b,n,d])=>b+d))/4)
       if(bars>song.bars){song.bars=bars;song.form=false;draw();changed()}
     })
@@ -389,9 +433,26 @@ document.addEventListener('keydown',e=>{
   }
 })
 async function start(){
-  const p=await connect().catch(()=>null)
+  const p=await connect().catch(()=>{db=null;return null})
   config=await request('session')
-  await load(p||blank());animate()
+  try{
+    await load(p||blank())
+  }catch(error){
+    if(!p)throw error
+    // Keep IndexedDB intact until the next reload. Never export decoded buffers.
+    db?.close()
+    db=null
+    if(Array.isArray(p.tracks))for(const t of p.tracks)if(t)delete t.buffer
+    await load(blank())
+    const es=language==='es'
+    modal(es?'Recuperar sesión':'Recover session',
+      '<p>'+esc(error.message)+'</p><p>'+
+      (es?'La sesión anterior sigue guardada. El guardado automático está desactivado hasta que recargues. Usa Guardar proyecto para los cambios nuevos.':
+      'Your previous session is preserved. Autosave is off until reload. Use Save project for new edits.')+
+      '</p><button id="recover">'+(es?'Descargar sesión anterior':'Download previous session')+'</button>')
+    $('recover').onclick=()=>task('Saving project…',()=>saveProject(structuredClone(p)))
+  }
+  animate()
 }
 task('Opening studio…',start).then(openLyrics)
 function openLyrics(){
