@@ -1,7 +1,7 @@
 import io, json, mido, threading
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from engine import OPTIONS, render, notes, wav, available
+from engine import guitar_ready, OPTIONS, render, notes, wav, available
 from performance import shape
 PARTS=tuple(OPTIONS)
 def events(mid,bpm):
@@ -69,7 +69,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.send({}, status=403)
         if self.path == '/favicon.ico': return self.send(b'', 'image/x-icon', 204)
         if self.path == '/session':
-            return self.send(dict(options=OPTIONS, bpm=100))
+            return self.send(dict(options=OPTIONS, bpm=100, missingGuitars=[i for i in range(5,len(OPTIONS['guitar'])) if not guitar_ready(i)]))
         if self.path not in FILES:
             return self.send({}, status=404)
         path, kind = FILES[self.path]
@@ -106,6 +106,8 @@ class Handler(BaseHTTPRequestHandler):
             part, preset = data['part'], data['preset']
             if type(preset)!=int or not 0<=preset<len(OPTIONS[part]):
                 raise ValueError()
+            if part=='guitar' and not guitar_ready(preset):
+                return self.send({'error':'Install '+('Green via setup' if preset<8 else 'Standard Guitar per README')+' and restart.'},status=400)
             if data.get('studioQuality',False) is True and not available(part):
                 return self.send({'error':'Studio quality requires installed samples. Restart setup to install the missing library.'},status=400)
             self.send(wav(render(part,mid,preset,studio_quality=data.get('studioQuality',False) is True,bpm=int(data['bpm']))),'audio/wav')
