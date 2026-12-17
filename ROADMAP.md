@@ -3,7 +3,7 @@
 ## Goal
 Preserve approved compositions while moving from sequenced sample playback toward the sound of a recorded band. No generic synth substitutions in studio quality mode. Work in short phases, listen early, and make library decisions from auditions rather than specs.
 
-## Phase 1 — ten independent tracks and quality foundation (implemented on this branch, core tests passed, full installation pending)
+## Phase 1 — ten independent tracks and quality foundation (implemented on this branch, Linux sample installation and browser tests passed)
 - Retain the original five slots for project compatibility; add/remove up to five extra instrument or audio slots. Each has its own preset, fader, pan, mute, solo, takes and stem.
 - Local CLI/MCP accepts extra instrument tracks; existing input still works.
 - Show per-track render progress.
@@ -30,4 +30,11 @@ Branch studio-quality-10-tracks. Keep main unchanged. Commit short, tested incre
 
 - Nine Python tests passed on Linux with bundled FSBS (122 sample hashes checked). Node syntax passed. Optional Playwright regression via python check_recovery.py passed on headless Chromium with ten tracks, pagehide and two failed reloads. Install Playwright and its Chromium separately for this developer check.
 - Beautifully Unaware Studio (96 bars, six tracks, 158 BPM) validated. A missing optional bank blocked full playback. Recovery exported matching project JSON. Autosave stays off in rescue mode until reload. No diagnosis of the chat interruption.
-- Separate Music_Factory_Guitar_Take_3.zip audition saved in Library. No ratings or approved default changes. Keep Rhodes. Next verify the complete sample installation and ten populated tracks under load, then continue guitar comparisons. Windows plug-ins, vocals and Arturia remain unverified.
+- Separate Music_Factory_Guitar_Take_3.zip audition saved in Library. No ratings or approved default changes. Keep Rhodes. See latest checkpoint below. Windows plug-ins, vocals and Arturia remain unverified.
+
+## Latest checkpoint — 17 December 2026, 96-bar render
+- Installed and verified 160 pinned downloads using samples.json in this Linux workspace. Bundled FSBS, Darkblack/Babyblue, Big Rusty and Rhodes available. For a fresh install run python install_samples.py with network access. No external desktop plug-ins tested.
+- Engine checks complete bass/drum file sets and referenced Rhodes files. Installer publishes via atomic replace. Ten unit tests and check_recovery.py passed.
+- With Playwright and Chromium run python check_mix.py for eight bars, or python check_mix.py input.musicfactory new.wav to export the project and exercise ten tracks at its tempo and length. Test uses sampled guitar as imported audio in the vocal slot.
+- Beautifully Unaware Studio at 158 BPM: five sounding parts, empty vocal. Original export, ten populated test tracks and track-ten solo all passed at 6,501,348 frames stereo 44.1 kHz. Playback start and exported duration checked. Library listening copy Beautifully_Unaware_Studio_Check.mp3 has +5.5 dB gain. No edits to user project or preset defaults.
+- Next short cycle: compare Take 3 clean and lead guitar choices with the FSBS baseline on matched phrases. Keep Rhodes. No new defaults without listening ratings.
