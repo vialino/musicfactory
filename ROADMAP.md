@@ -41,3 +41,8 @@ Branch studio-quality-10-tracks. Keep main unchanged. Commit short, tested incre
 
 ### Listening checkpoint — 17 December
 Library files Instrument_AB.mp3, Music_Factory_Mixer.html and Beautifully_Unaware_AB.musicfactory use bars 25–32 at 158 BPM. Current sampled presets only. The standalone preview uses rendered stems with the studio mixer, temporary settings and extra A/B buttons. Verified Chromium playback, switches and WAV download at 390px. Editable session uses nine instrument tracks plus empty voice. Full studio project export and separate ten-track test passed. Await ratings before changing defaults. Take 3 external guitars remain separate.
+
+### Take 3 integration checkpoint
+Green 5 rhythm, 6 clean lead and 7 rock are playable. Standard 8 lead and 9 harmony require personal samples. Public download hit quota, so only routing was tested for 8 and 9 with substitute test data. No runtime fallback. Old preset IDs unchanged. Fresh source installs need full setup. Library Green_Session.musicfactory embeds the Take 3 solo as audio on track 8. Mute 8 and unmute 7 to audition the editable Green lead instead.
+Linux setup and 12 tests passed. Chromium tested switching, save/reload, two exports and session recovery. Rhythm matched Take 3 closely, clean articulation now follows input notes. Next verify native Standard samples and Windows, then resume drum and bass auditions.
+
