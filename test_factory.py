@@ -36,6 +36,10 @@ class Studio(unittest.TestCase):
             mid=server.midi(dict(part=part,bpm=120,notes=[[0,pitch,1,80]]))
             self.assertEqual(server.events(mid,120),[[0,pitch,1,80]])
             for i in range(len(engine.OPTIONS[part])):
+                if part=='guitar' and not engine.guitar_ready(i):
+                    with self.assertRaises(ValueError):
+                        engine.render(part,mid,i)
+                    continue
                 samples=engine.render(part,mid,i)
                 self.assertGreater(abs(samples).max(),.01)
                 self.assertEqual(engine.wav(samples)[:4],b'RIFF')
@@ -159,3 +163,21 @@ class Studio(unittest.TestCase):
             self.assertEqual(result.getnchannels(),2)
             self.assertEqual(result.getframerate(),44100)
             self.assertTrue(any(result.readframes(result.getnframes())))
+
+class GuitarPresets(unittest.TestCase):
+    def test_preset_ids(self):
+        p = mcp.build_project(dict(bpm=158,guitar_preset=5,guitar=[[0,52,.5,90]],
+            extra_tracks=[dict(part='guitar',preset=i,notes=[[0,68,.5,90]]) for i in range(6,10)]))
+        self.assertEqual([p['tracks'][0]['preset']]+[t['preset'] for t in p['tracks'][5:]],list(range(5,10)))
+        with self.assertRaises(ValueError):
+            mcp.build_project(dict(bpm=158,guitar_preset=10,guitar=[[0,52,.5,90]]))
+
+    def test_clean_and_drive(self):
+        if not engine.guitar_ready(5):
+            self.skipTest('Green not installed')
+        mid=server.midi(dict(part='guitar',bpm=158,notes=[[0,28,.2,65],[1,67,.5,86],[1.5,69,2,85],[4,88,.3,74]]))
+        sounds=[engine.render('guitar',mid,i) for i in range(5,8)]
+        for x in sounds:
+            self.assertTrue(.01 < abs(x).max() < .81)
+        self.assertFalse((sounds[0]==sounds[1]).all())
+        self.assertFalse((sounds[1]==sounds[2]).all())
