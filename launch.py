@@ -32,8 +32,10 @@ def main():
         run('-Im', 'pip', 'install', '--only-binary=:all:', '-r', 'requirements.txt')
         run('-Im', 'pip', 'check')
         stamp.write_bytes(lock)
+    import runpy
+    green_ready = runpy.run_path(str(root / 'green_bank.py'))['ready']
     incomplete = False
-    if not args.basic and (args.setup or not (root/'.cache'/'complete').exists()):
+    if not args.basic and (args.setup or not (root/'.cache'/'complete').exists() or not green_ready()):
         incomplete = bool(run('install_samples.py', check=False))
         if incomplete:
             print('Instalación incompleta. Reintenta o usa --basic.' if es else 'Library setup incomplete. Retry setup or use --basic.')
