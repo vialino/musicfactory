@@ -2,6 +2,8 @@
 from collections import Counter, defaultdict, deque
 from functools import lru_cache
 import io
+import sys
+import guitar_presets as gp
 import json
 import wave
 from pathlib import Path
@@ -212,8 +214,24 @@ for instrument in OPTIONS:
 
 
 
+LEAD = gp.standard_index(SAMPLES)
+OPTIONS['guitar'].extend(gp.NAMES)
+
+
+def guitar_ready(preset):
+    return gp.ok(preset, LEAD)
+
+
 def render(part,m,preset=0,studio_quality=False,bpm=120):
     events,size=notes(m)
+    if part == 'guitar' and preset >= 5:
+        if not 5 <= preset < len(OPTIONS['guitar']) or not guitar_ready(preset):
+            raise ValueError('Missing guitar recordings. See README for installation.')
+        y = gp.render(sys.modules[__name__], events, size, preset)
+        rms = np.sqrt(np.mean(y*y))
+        if not np.isfinite(rms) or rms < 1e-7:
+            raise ValueError('Silent guitar')
+        return y*min(.085/rms,.79/np.max(abs(y)))
     if not available(part):
         if studio_quality: raise ValueError('Missing studio sample bank')
         return synth(part,events,size)
