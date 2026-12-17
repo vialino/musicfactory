@@ -34,7 +34,8 @@ def main():
     parser.add_argument('--project-only', action='store_true')
     args = parser.parse_args()
     if args.instruments:
-        print(json.dumps(OPTIONS))
+        from engine import guitar_ready
+        print(json.dumps({**OPTIONS,'guitar':[n if guitar_ready(i) else n+' (not installed)' for i,n in enumerate(OPTIONS['guitar'])]}))
         return
     data = sys.stdin.buffer.read(LIMIT+1)
     if len(data)>LIMIT:
