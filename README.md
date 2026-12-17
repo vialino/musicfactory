@@ -69,3 +69,8 @@ Ask the client to use **instruments**, then **create_project** to write a four-b
 ## Checks
 
 Run `.venv/Scripts/python.exe -m unittest -v` on Windows or `.venv/bin/python -m unittest -v` elsewhere. See the [threat model](SECURITY.md) before importing files or connecting an agent.
+
+### Take 3 guitar presets
+Run setup again after upgrading. Full setup downloads the pinned Karoryfer Black and Green Guitars archive (about 460 MiB) and extracts only Green. Select a guitar track and choose the instrument from the dropdown. Old IDs 0–4 are unchanged. Use 5 for Green Rhythm, 6 for Green Clean Lead or 7 for Green Rock Lead. Set guitar_preset for the primary guitar or preset on extra_tracks in the CLI and MCP.
+
+8 Standard Rock Lead and 9 Standard Harmony require the separate personal Standard Guitar installation above, including the Legacy_Samples Hammer-On and Pull-Off folders. Supply your own harmony notes on a separate track. Rock presets add a small attack scoop and vibrato. They do not reconstruct recorded pitch bends. Missing banks are disabled. The Green rock tone is a distinct alternative.
