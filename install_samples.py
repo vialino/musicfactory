@@ -50,6 +50,8 @@ def install():
                                     or member.name.endswith('jRhodes3d-st-no-xfade.sfz')):
                 dest = CACHE / 'studio' / Path(member.name).name
                 publish(dest, package.extractfile(member).read())
+    import green_bank
+    green_bank.install()
     (CACHE/'complete').touch()
     print('Keys, drums, bass and cabinets installed. / Teclados, batería, bajo y pantallas instalados.')
 
