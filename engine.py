@@ -2,6 +2,7 @@
 from collections import Counter, defaultdict, deque
 from functools import lru_cache
 import io
+import json
 import wave
 from pathlib import Path
 import numpy as np
@@ -159,12 +160,32 @@ if not STANDARD and FSBS:
                          ('Silver Jangle','Velvet','Chime 12','Amber Crunch','Soft Clean')]
 
 
+# Installation can stop between downloads. Check every required take, not
+# just the first file. The installer verifies SHA-256 before writing.
+_MANIFEST = json.loads(Path(__file__).with_name('samples.json').read_text())
+_REQUIRED = {
+    part: {Path(name).name: entry[1] for name, entry in _MANIFEST.items()
+           if name.startswith(prefixes)}
+    for part, prefixes in {
+        'bass': ('studio/dark-', 'studio/bass-'),
+        'drums': ('studio/drums-', 'studio/soft-'),
+    }.items()
+}
+_KEY_FILES = {row['sample'] for row in MAP.values()}
+
+
 def available(part):
-    if part == 'keys':
-        return bool(MAP)
     if part == 'guitar':
         return STANDARD or bool(FSBS)
-    return (BANK/('dark-23-mp-1.wav' if part == 'bass' else 'soft-36-0.flac')).is_file()
+    try:
+        if part == 'keys':
+            return bool(_KEY_FILES) and all((BANK / f).is_file() and
+                (BANK / f).stat().st_size > 0 for f in _KEY_FILES)
+        files = _REQUIRED.get(part, {})
+        return bool(files) and all((BANK / f).is_file() and
+            (BANK / f).stat().st_size == size for f, size in files.items())
+    except OSError:
+        return False
 
 
 def synth(part, events, size):
