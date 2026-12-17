@@ -64,26 +64,36 @@ function connect(){
 }
 function changed(){
   savedStatus('· Saving…')
-  clearTimeout(saveTimer);const id=++revision
-  saveTimer=setTimeout(()=>{
-    if(!db){savedStatus('· Use Save project');return}
-    const tx=db.transaction('session','readwrite')
-    tx.objectStore('session').put(project(),'current')
-    tx.oncomplete=()=>{if(id===revision)savedStatus('· Saved here')}
-    tx.onabort=()=>{savedStatus('· Use Save project')}
-  },250)
+  clearTimeout(saveTimer)
+  ++revision
+  saveTimer=setTimeout(flushSave,250)
 }
+function flushSave(){
+  if(!saveTimer)return
+  clearTimeout(saveTimer)
+  saveTimer=null
+  const id=revision
+  const failed=()=>{if(id===revision)savedStatus('· Use Save project')}
+  if(!db)return failed()
+  try{
+    const tx=db.transaction('session','readwrite')
+    tx.oncomplete=()=>{if(id===revision)savedStatus('· Saved here')}
+    tx.onabort=failed
+    tx.objectStore('session').put(project(),'current')
+  }catch{failed()}
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flushSave()})
+window.addEventListener('pagehide',flushSave)
 async function dataURL(blob){
   return new Promise((ok,no)=>{const reader=new FileReader()
     reader.onload=()=>ok(reader.result);reader.onerror=()=>no(reader.error);reader.readAsDataURL(blob)})
 }
-async function saveProject(){
-  const p=project()
+async function saveProject(p=project()){
   for(const t of p.tracks){
     t.history=t.history.map(x=>({...x}))
     for(const x of [t,...t.history])if(x.raw)x.raw=await dataURL(x.raw)
   }
-  download(new Blob([JSON.stringify(p)],{type:'application/json'}),song.title+'.musicfactory')
+  download(new Blob([JSON.stringify(p)],{type:'application/json'}),p.title+'.musicfactory')
 }
 function restoreBlob(str){
   const bytes=atob(str.slice(str.indexOf(',')+1))
@@ -423,9 +433,26 @@ document.addEventListener('keydown',e=>{
   }
 })
 async function start(){
-  const p=await connect().catch(()=>null)
+  const p=await connect().catch(()=>{db=null;return null})
   config=await request('session')
-  await load(p||blank());animate()
+  try{
+    await load(p||blank())
+  }catch(error){
+    if(!p)throw error
+    // Keep IndexedDB intact until the next reload. Never export decoded buffers.
+    db?.close()
+    db=null
+    if(Array.isArray(p.tracks))for(const t of p.tracks)if(t)delete t.buffer
+    await load(blank())
+    const es=language==='es'
+    modal(es?'Recuperar sesión':'Recover session',
+      '<p>'+esc(error.message)+'</p><p>'+
+      (es?'La sesión anterior sigue guardada. El guardado automático está desactivado hasta que recargues. Usa Guardar proyecto para los cambios nuevos.':
+      'Your previous session is preserved. Autosave is off until reload. Use Save project for new edits.')+
+      '</p><button id="recover">'+(es?'Descargar sesión anterior':'Download previous session')+'</button>')
+    $('recover').onclick=()=>task('Saving project…',()=>saveProject(structuredClone(p)))
+  }
+  animate()
 }
 task('Opening studio…',start).then(openLyrics)
 function openLyrics(){
