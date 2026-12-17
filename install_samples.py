@@ -4,10 +4,24 @@ import json
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import tarfile
+from tempfile import NamedTemporaryFile
 import urllib.request
 
 ROOT = Path(__file__).resolve().parent
 CACHE = ROOT / '.cache'
+
+
+def publish(path, data):
+    """Only expose complete files to a concurrently starting studio."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with NamedTemporaryFile(dir=path.parent, delete=False) as out:
+        tmp = Path(out.name)
+        try:
+            out.write(data)
+            out.close()
+            tmp.replace(path)
+        finally:
+            tmp.unlink(missing_ok=True)
 
 
 def fetch(entry):
@@ -21,11 +35,11 @@ def fetch(entry):
         data = response.read(size + 1)
     if len(data) != size or hashlib.sha256(data).hexdigest() != digest:
         raise ValueError('Checksum mismatch for ' + name)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_bytes(data)
+    publish(path, data)
 
 
 def install():
+    (CACHE/'complete').unlink(missing_ok=True)
     entries = json.loads((ROOT / 'samples.json').read_text())
     with ThreadPoolExecutor(4) as pool:
         list(pool.map(fetch, entries.items()))
@@ -35,7 +49,7 @@ def install():
             if member.isfile() and (('/jRhodes3d-st/' in member.name and member.name.endswith('.flac'))
                                     or member.name.endswith('jRhodes3d-st-no-xfade.sfz')):
                 dest = CACHE / 'studio' / Path(member.name).name
-                dest.write_bytes(package.extractfile(member).read())
+                publish(dest, package.extractfile(member).read())
     (CACHE/'complete').touch()
     print('Keys, drums, bass and cabinets installed. / Teclados, batería, bajo y pantallas instalados.')
 
