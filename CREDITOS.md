@@ -17,3 +17,5 @@ https://github.com/averagenative/0xFX/tree/5b248779c96dce6e64d0ed29cfa598014dc4d
 https://unreal-instruments.wixsite.com/unreal-instruments/about
 
 Conserva estos créditos y comprueba las condiciones de cada biblioteca antes de distribuir audio.
+
+* Guitarra Green de Karoryfer Samples, grabada por Brian Wood. CC0. https://github.com/sfzinstruments/karoryfer.black-and-green-guitars/releases/tag/v1.000
