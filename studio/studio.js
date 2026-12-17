@@ -232,7 +232,7 @@ function modal(title,html){
 function details(){
   const t=song.tracks[selected],options=config.options[t.part],isAudio=!!t.raw
   $('details').innerHTML=`<div class="row"><b style="color:${trackColor(selected)}">${trackTitle(selected)}</b>
-  ${options&&!isAudio?`<select id="instrument" aria-label="${tr('Instrument voice')}">${options.map((n,i)=>`<option value="${i}" ${i===t.preset?'selected':''}>${esc(tr(n))}</option>`).join('')}</select>`:`<small>${esc(name(t))}</small>`}</div>`
+  ${options&&!isAudio?`<select id="instrument" aria-label="${tr('Instrument voice')}">${options.map((n,i)=>`<option value="${i}" ${t.part==="guitar"&&config.missingGuitars?.includes(i)?"disabled":""} ${i===t.preset?'selected':''}>${esc(tr(n))}${t.part==='guitar'&&config.missingGuitars?.includes(i)?' · '+(language==='es'?'sin instalar':'not installed'):''}</option>`).join('')}</select>`:`<small>${esc(name(t))}</small>`}</div>`
   $('tools').innerHTML=`<button id="addTrack" ${song.tracks.length>=MAX_TRACKS?'disabled':''}>${language==='es'?'＋ Añadir pista':'＋ Add track'} (${song.tracks.length}/${MAX_TRACKS})</button>
    ${selected>=5?`<button id="removeTrack">${language==='es'?'Eliminar pista':'Remove track'}</button>`:''}
    <button id="import">${tr(options?'↑ Import MIDI / audio':'↑ Import audio')}</button>
