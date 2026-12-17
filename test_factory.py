@@ -14,6 +14,23 @@ import server
 
 
 class Studio(unittest.TestCase):
+    def test_interrupted_install(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(engine, 'BANK', Path(tmp)):
+            for part, count in [('bass',112), ('drums',44)]:
+                files = engine._REQUIRED[part]
+                self.assertEqual(len(files), count)
+                for name, size in files.items():
+                    with (Path(tmp)/name).open('wb') as f:
+                        f.truncate(size)
+                self.assertTrue(engine.available(part))
+                (Path(tmp)/name).write_bytes(b'x')
+                self.assertFalse(engine.available(part))
+                (Path(tmp)/name).unlink()
+                self.assertFalse(engine.available(part))
+            with patch.object(engine, '_KEY_FILES', {'two.flac','one.flac'}):
+                (Path(tmp)/'one.flac').write_bytes(b'x')
+                self.assertFalse(engine.available('keys'))
+
     def test_instruments(self):
         for part, pitch in zip(server.PARTS,[55,35,60,36]):
             mid=server.midi(dict(part=part,bpm=120,notes=[[0,pitch,1,80]]))
