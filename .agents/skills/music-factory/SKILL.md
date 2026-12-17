@@ -22,3 +22,5 @@ Check the returned files, report any fallback sounds and link the results. Open 
 ## Language
 
 Respond in the user’s language. For Spanish requests use LEEME.md, Spanish studio labels and natural musical terminology. Interpret compases as bars, pulsos as beats and Do Re Mi Fa Sol La Si as C D E F G A B. Keep CLI flags, JSON keys, paths, lyrics and project titles unchanged. The language selector in the studio header switches between Español and English.
+
+Check compose.py --instruments first. Use guitar_preset on the main guitar and preset on extra tracks. Green Rhythm 5, Green Clean Lead 6, Green Rock Lead 7. Standard Rock Lead 8 and Harmony 9 require a personal bank. Write harmony notes separately.
